@@ -16,7 +16,11 @@ Run a TypeScript calculation outside the web request. Your app submits a job, sa
 
 **[Start with the Next.js template](https://github.com/primitivesystemsdev/nextjs-background-jobs)**
 
-Generate a private CSV, drop the first reply and restart the app. The original browser can recover its file. A second session gets a 404. Try it on macOS or Linux with Node 24.20+ on the 24.x line and npm 11. No account or API key needed.
+Generate a private CSV, drop the first reply and restart the app. The original browser can recover its file. A second session gets a 404. Use Node 24.20+ on the 24.x line on macOS or Linux. No account or API key needed.
+
+**npm 12 or no URL dependencies** · [Build a separate app with the npm SDK](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md). It verifies the SDK runtime and types and tests recovery. It omits the CLI.
+
+**npm 11 with signed SDK and CLI archives** · The commands below also validate the job.
 
 Before running the commands, [check the publisher fingerprint and verifier digest](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) against the installation guide and an independent trusted source.
 
