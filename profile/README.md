@@ -6,16 +6,21 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 ## Adding your first background worker?
 
-**[Build a private CSV export in Next.js](https://github.com/primitivesystemsdev/nextjs-background-jobs)**. Start with a local exercise using Node 24.20+ on the 24.x line. No account, API key or npm install is needed. Review [the script](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/first-export.mjs) before running it.
+A customer clicks **Export** and closes the tab. Can a different process finish the file?
+
+[Start a SQLite worker](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit) with Node 24.20+ on the 24.x line, npm 11 and Git. [Review the pinned code](https://github.com/primitivesystemsdev/examples/tree/2efd2b171a179429b335c384891e65ee20b9030e/examples/first-export) first. The command downloads the example and creates a new `first-export` directory. It stops if the directory already exists.
 
 ```sh
-git clone https://github.com/primitivesystemsdev/nextjs-background-jobs.git &&
-cd nextjs-background-jobs &&
-node first-export.mjs
+npm exec --yes --ignore-scripts --package=github:primitivesystemsdev/examples#2efd2b171a179429b335c384891e65ee20b9030e -- primitive-first-worker --init &&
+cd first-export &&
+node worker.mjs request november 2026-11 &&
+node worker.mjs work november &&
+node worker.mjs status november
 ```
 
-Two worker threads process the same request in turn. Expect **one saved CSV**, 4,107 verified bytes and a denied read for another owner. The threads share the app’s lifetime.
+Run `node worker.mjs work november` again. The worker returns the same **100,000-row CSV**. Try `node --test worker.test.mjs` to race two workers and lose a reply. All six checks run locally with no account.
 
+- **Using Next.js?** [Build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs). The [local exercise](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/first-export.mjs) checks that another owner cannot read the file.
 - **Test a restart.** Follow the [signed setup checks](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) before running `node setup.mjs --check` with npm 11 on macOS or Linux. The app recovers after a lost reply. With npm 12 or a policy against URL dependencies, use the [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md).
 - **Try a hosted job.** [Verify a free sample](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md) with a deliberate worker crash, one retry and a checked download. It uses separate synthetic data and limited shared capacity.
 - **Working with a coding agent?** Review the [first export skill](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/skills/first-nextjs-export/SKILL.md) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
@@ -27,6 +32,9 @@ Primitive fits a long calculation driven by a small input. The worker has no gen
 | Your stack | Working example |
 | --- | --- |
 | TypeScript or Node.js | [Submit a job and verify a download with the SDK](https://github.com/primitivesystemsdev/typescript-sdk) |
+| shadcn CLI | [Add a CSV recovery test to an existing Node app](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
+| MCP | [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
+| GitHub Actions | [Pass a report ID to a later job and check the result](https://github.com/primitivesystemsdev/examples/tree/main/examples/inventory-action) |
 | Hono | [Return HTTP 202 and recover a lost receipt](https://github.com/primitivesystemsdev/examples/tree/main/hono) |
 | FastAPI | [Start a TypeScript forecast from Python and recover it after a restart](https://github.com/primitivesystemsdev/examples/tree/main/python) |
 | Vercel AI SDK | [Ask for approval and resume a long-running tool in another session](https://github.com/primitivesystemsdev/examples/tree/main/ai-sdk-worker) |
