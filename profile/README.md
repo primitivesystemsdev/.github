@@ -6,21 +6,23 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 ## Adding your first background worker?
 
-Try a TypeScript worker from an empty folder with Node 24.20+ on 24.x and npm 11. The first command downloads [first-worker 0.6.0](https://github.com/primitivesystemsdev/examples/blob/1e8b26259172fffb306124ded5663e2909251362/examples/first-worker-package/README.md#run-your-first-typescript-job). Everything runs locally, without an account.
+Start in a new private folder outside your app. With Node 24.20+ on 24.x and npm 11, download [first-worker 0.6.1](https://github.com/primitivesystemsdev/examples/blob/868949b517a2c5589ed597640036abc96c28bdf1/examples/first-worker-package/README.md#run-your-first-typescript-job) and create a local TypeScript worker. No account needed. Stop if `invoice-worker/` exists or a command fails.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init --example &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init --example &&
 cd invoice-worker
 ```
 
-Open `report.mts`. It adds up three invoice amounts in cents. Preview the answer, then save the same input in SQLite.
+Review `report.mts` and `first-job/job.json`. Preview adds three invoice amounts in cents. The next command saves the input in SQLite.
 
 ```sh
 node first-job/worker.mjs preview < sample.json &&
 node first-job/worker.mjs request demo-1 < sample.json
 ```
 
-When you see `pending`, close the terminal. Open a new one in `invoice-worker/`.
+Lost the reply? Repeat only the `request` line with `demo-1` and the same input bytes. If you change the amounts, use a new ID in every command.
+
+After `pending`, close the terminal and open a new one in `invoice-worker/`. For `succeeded`, run just the `result` line.
 
 ```sh
 node first-job/worker.mjs work-next --id demo-1 &&
@@ -43,11 +45,11 @@ You should get the same `{"count":3,"total":250}` as the preview. In a real app,
 If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
-`--name reports` creates a queue in `first-job-reports/`. When you see `pending`, close the terminal. Open another in the same directory to finish the request and read its result.
+`--name reports` creates a queue in `first-job-reports/`. Use `report-1` here. The installer prints a separate example with `demo-1`. When you see `pending`, close the terminal. Open another in the same directory to finish the request and read its result.
 
 ```sh
 node first-job-reports/worker.mjs work-next --id report-1 &&
@@ -72,14 +74,14 @@ Run one process per queue on the app's private local disk. Ctrl-C lets an active
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
-node worker.mjs work-next &&
-node worker.mjs csv november > november.csv
+node worker.mjs work november &&
+(set -C && node worker.mjs csv november > november.csv)
 ```
 
-Open `november.csv` in that directory. Run `node worker.mjs work-next` again and expect `idle`. [Keep the worker and edit the export](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit).
+Open `november.csv` in that directory. Run `node worker.mjs work-next` and expect `idle`. [Keep the worker and edit the export](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit).
 
 </details>
 
