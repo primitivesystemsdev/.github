@@ -13,16 +13,16 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 ## Finish a report after the caller exits
 
-Use Node 24.20+ on 24.x and npm 11. The first command below downloads [first-worker 0.4.0](https://github.com/primitivesystemsdev/examples/blob/65add3b7d9398fa4ed9e97c6734a5355897ddcf5/examples/first-worker-package/README.md#run-a-function-from-your-app). The worker runs locally and saves requests and results in SQLite.
+Use Node 24.20+ on 24.x and npm 11. The first command downloads first-worker 0.5.0 ([package guide](https://github.com/primitivesystemsdev/examples/blob/38e545f6ab01541523346a5e35d29e4907dc1a9a/examples/first-worker-package/README.md#run-a-function-from-your-app)). The worker runs locally and saves requests and results in SQLite.
 
-Start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function) in a checkout, or substitute the path, export name and sample file in your app. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
+If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.4.0 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.5.0 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
-`--name reports` creates a new queue in `first-job-reports/`. When you see `pending`, close the terminal. In a new terminal in the same directory, finish that request and read the saved result.
+`--name reports` creates a queue in `first-job-reports/`. When you see `pending`, close the terminal. Open another in the same directory to finish the request and read its result.
 
 ```sh
 node first-job-reports/worker.mjs work-next --id report-1 &&
@@ -31,13 +31,21 @@ node first-job-reports/worker.mjs result report-1
 
 The sample reports a p95 latency of **260 ms** and two requests over budget. From a Node handler, import `requestJob` from `./first-job-reports/client.mjs`. [Keep the queue, ID and original bytes together for retries](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#run-an-edited-or-second-function).
 
+To keep picking up new reports on macOS or Linux, leave this running in its own terminal.
+
+```sh
+node first-job-reports/worker.mjs serve
+```
+
+Run one process per queue on the app's private local disk. Ctrl-C lets an active job finish. For the default `first-job/` directory on a Linux VPS, [use the systemd user unit](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/systemd/README.md).
+
 <details>
 <summary>Try a 100,000-row CSV export without writing a function</summary>
 
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.4.0 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.5.0 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
 node worker.mjs work-next &&
@@ -68,6 +76,7 @@ Hosted jobs run without outbound network access. Send a small input for a long c
 | Pydantic AI | [Approve a calculation and check it in a new chat](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#restart-the-app-immediately-after-approval) |
 | Vercel AI SDK | [Ask for approval and resume a long-running tool in another session](https://github.com/primitivesystemsdev/examples/tree/main/ai-sdk-worker) |
 | Vercel Workflow | [Wake a sleeping workflow to check a calculation](https://github.com/primitivesystemsdev/examples/tree/main/workflow-devkit) |
+| Next.js App Router | [Check duplicate deliveries and owner access](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/first-export.mjs) or [give your coding agent the local export guide](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/skills/first-nextjs-export/SKILL.md) |
 | Next.js and PostgreSQL | [Use signed sessions to protect a 100,000-row CSV](https://github.com/primitivesystemsdev/examples/tree/main/saas-starter) |
 
 ## Troubleshoot an existing worker
@@ -77,5 +86,7 @@ Hosted jobs run without outbound network access. Send a small input for a long c
 | BullMQ reports a stalled job | [Compare timer delays with lock renewal errors](https://github.com/primitivesystemsdev/worker-delay#which-bullmq-error-did-you-see) on the worker that started the job. |
 | A retry produced an identical CSV | [Count committed writes](https://github.com/primitivesystemsdev/examples/blob/main/docs/retry-report.md). Two writes can produce the same bytes. |
 | Cron succeeded but today's report is missing | [Check the promised date in Postgres](https://github.com/primitivesystemsdev/examples/blob/main/docs/daily-inventory.md#why-did-cron-succeed-when-todays-report-is-missing). An older report may have finished instead. |
+
+Already running jobs? [Check for missing or repeated runs offline in Nushell](https://github.com/nushell/nu_scripts/tree/bcc1b2328fb1fa20340951701c1fe9cf3f9e1c24/modules/primitive).
 
 [Documentation](https://primitivesystems.dev/docs) · [Runtime limits](https://primitivesystems.dev/limits) · [Pricing](https://primitivesystems.dev/pricing) · [Try a hosted retry](https://primitivesystems.dev/try) · [Support](https://primitivesystems.dev/support)
