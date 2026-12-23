@@ -6,10 +6,10 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 ## Adding your first background worker?
 
-Start in a new private folder outside your app. With Node 24.20+ on 24.x and npm 11, download [first-worker 0.6.1](https://github.com/primitivesystemsdev/examples/blob/868949b517a2c5589ed597640036abc96c28bdf1/examples/first-worker-package/README.md#run-your-first-typescript-job) and create a local TypeScript worker. No account needed. Stop if `invoice-worker/` exists or a command fails.
+Use Node 24.20+ on 24.x or 26.3+ on 26.x with npm 11. In a new private folder outside your app, download [first-worker 0.7.0](https://github.com/primitivesystemsdev/examples/blob/b764954038aa6a05040780305b39b1398b06357b/examples/first-worker-package/README.md#run-your-first-typescript-job) and create a local TypeScript worker. No account needed. Stop if `invoice-worker/` exists or a command fails.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init --example &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init --example &&
 cd invoice-worker
 ```
 
@@ -33,9 +33,11 @@ You should get the same `{"count":3,"total":250}` as the preview. In a real app,
 
 - **Have a function already?** [Queue your own report](#finish-a-report-after-the-caller-exits) or [run a worker from your editor or dev server](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/README.md#choose-how-to-run-the-worker).
 - **Prefer to clone a repo?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
-- **Python?** [Create a FastAPI project with uvx](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/README.md#create-an-editable-project) and finish a stock forecast after the server stops.
+- **Python?** [Download the FastAPI starter](https://github.com/primitivesystemsdev/examples/releases/tag/python-worker-c1ec99da) or [create a project with uvx](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/README.md#create-an-editable-project) and finish a stock forecast after the server stops.
 - **Next.js?** [Build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) with signed setup checks or use the [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md).
 - **Coding agent?** [Preview the worker skill with GitHub CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
+
+Keep existing 0.6.x workers and their queues on Node 24. Start a new queue for new requests on Node 26. The Node template and SDK walkthroughs still use Node 24.
 
 ## Finish a report after the caller exits
 
@@ -45,7 +47,7 @@ You should get the same `{"count":3,"total":250}` as the preview. In a real app,
 If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
@@ -74,7 +76,7 @@ Run one process per queue on the app's private local disk. Ctrl-C lets an active
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.1 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
 node worker.mjs work november &&
