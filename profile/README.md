@@ -8,22 +8,22 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 A customer clicks **Export** and closes the tab. Can a different process finish the file?
 
-[Start a SQLite worker](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit) with Node 24.20+ on the 24.x line, npm 11 and Git. [Review the pinned code](https://github.com/primitivesystemsdev/examples/tree/2efd2b171a179429b335c384891e65ee20b9030e/examples/first-export) first. The command downloads the example and creates a new `first-export` directory. It stops if the directory already exists.
+[Start a SQLite worker](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit) with Node 24.20+ on the 24.x line, npm 11 and Git. [Review the pinned code](https://github.com/primitivesystemsdev/examples/tree/5a9572991fe3c727ab123593cda1c174cee1b924/examples/first-export) first. In a private directory outside any workspace package patterns, the command downloads the example and creates a new `first-export` directory. It stops if the directory already exists.
 
 ```sh
-npm exec --yes --ignore-scripts --package=github:primitivesystemsdev/examples#2efd2b171a179429b335c384891e65ee20b9030e -- primitive-first-worker --init &&
+npm exec --workspaces=false --yes --ignore-scripts --package=github:primitivesystemsdev/examples#5a9572991fe3c727ab123593cda1c174cee1b924 -- primitive-first-worker --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
-node worker.mjs work november &&
+node worker.mjs work-next &&
 node worker.mjs status november
 ```
 
-Run `node worker.mjs work november` again. The worker returns the same **100,000-row CSV**. Try `node --test worker.test.mjs` to race two workers and lose a reply. All six checks run locally with no account.
+The worker finds the request in SQLite and saves a **100,000-row CSV**. Run `node worker.mjs work-next` again. It reports `idle`. Try `node --test worker.test.mjs` to race two workers and lose a reply. All eight checks run locally without an account.
 
 - **Using Next.js?** [Build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs). The [local exercise](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/first-export.mjs) checks that another owner cannot read the file.
 - **Test a restart.** Follow the [signed setup checks](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) before running `node setup.mjs --check` with npm 11 on macOS or Linux. The app recovers after a lost reply. With npm 12 or a policy against URL dependencies, use the [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md).
 - **Try a hosted job.** [Verify a free sample](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md) with a deliberate worker crash, one retry and a checked download. It uses separate synthetic data and limited shared capacity.
-- **Working with a coding agent?** Review the [first export skill](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/skills/first-nextjs-export/SKILL.md) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
+- **Working with a coding agent?** Review the [Node.js CSV skill](https://github.com/primitivesystemsdev/examples/blob/main/skills/first-node-csv-worker/SKILL.md), the [Next.js export skill](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/skills/first-nextjs-export/SKILL.md) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
 
 ## Connect your app
 
