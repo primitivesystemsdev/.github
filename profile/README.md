@@ -2,14 +2,16 @@
 
 # Primitive
 
-Primitive runs TypeScript background jobs. Your server saves the request, returns an ID and lets the customer come back for the result.
+What happens if the server saves a request and the caller never gets the reply? With Primitive you can repeat the request, find the same job and finish it in a separate process.
+
+Use the local SQLite worker when your app and worker share one machine with persistent disk. For a long TypeScript calculation on a serverless app, [check the hosted limits](https://primitivesystems.dev/limits). A hosted job gets up to 256 KiB of input and runs without outbound network access. Your local queue stays on your machine.
 
 ## Adding your first background worker?
 
-Use Node 24.20+ on 24.x or 26.3+ on 26.x with npm 11. In a new private folder outside your app, download [first-worker 0.7.0](https://github.com/primitivesystemsdev/examples/blob/b764954038aa6a05040780305b39b1398b06357b/examples/first-worker-package/README.md#run-your-first-typescript-job) and create a local TypeScript worker. No account needed. Stop if `invoice-worker/` exists or a command fails.
+Try a TypeScript worker in a fresh private folder. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x with npm 11. Check `node --version` in both terminals. npm downloads [first-worker 0.8.1](https://github.com/primitivesystemsdev/examples/blob/691886083fd218f9f97b01fe2da354ae21c160e6/examples/first-worker-package/README.md#run-your-first-typescript-job). The example runs locally without an account. Stop if `invoice-worker/` exists or a command fails.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init --example &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init --example &&
 cd invoice-worker
 ```
 
@@ -20,7 +22,7 @@ node first-job/worker.mjs preview < sample.json &&
 node first-job/worker.mjs request demo-1 < sample.json
 ```
 
-Lost the reply? Repeat only the `request` line with `demo-1` and the same input bytes. If you change the amounts, use a new ID in every command.
+Lost the reply? Repeat just the `request` line with `demo-1` and the same input bytes. If you change the amounts, use a new ID. If the request fails, stop.
 
 After `pending`, close the terminal and open a new one in `invoice-worker/`. For `succeeded`, run just the `result` line.
 
@@ -31,13 +33,15 @@ node first-job/worker.mjs result demo-1
 
 You should get the same `{"count":3,"total":250}` as the preview. In a real app, keep a sum this small inline. Move a slow report to the worker when it needs to finish after the caller exits.
 
-- **Have a function already?** [Queue your own report](#finish-a-report-after-the-caller-exits) or [run a worker from your editor or dev server](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/README.md#choose-how-to-run-the-worker).
-- **Prefer to clone a repo?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
-- **Python?** [Download the FastAPI starter](https://github.com/primitivesystemsdev/examples/releases/tag/python-worker-c1ec99da) or [create a project with uvx](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/README.md#create-an-editable-project) and finish a stock forecast after the server stops.
-- **Next.js?** [Build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) with signed setup checks or use the [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md).
-- **Coding agent?** [Preview the worker skill with GitHub CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
+For HTTP, run `node --test route.test.mjs` in `invoice-worker/` before editing the report. The [generated handler](https://github.com/primitivesystemsdev/examples/blob/691886083fd218f9f97b01fe2da354ae21c160e6/examples/invoice-job/route.md) saves the request before returning 202. Retry with a different amount under the same ID and it returns 409.
 
-Keep existing 0.6.x workers and their queues on Node 24. Start a new queue for new requests on Node 26. The Node template and SDK walkthroughs still use Node 24.
+- **Have a function already?** [Queue your own report](#finish-a-report-after-the-caller-exits). Later, you can [run the worker from your editor or dev server](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/README.md#choose-how-to-run-the-worker).
+- **Prefer to clone a repo?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
+- **Python?** [Run a local FastAPI worker](https://github.com/primitivesystemsdev/examples/tree/main/python/first_worker) or [download the wheel](https://github.com/primitivesystemsdev/examples/releases/tag/python-worker-db3a27de) to finish a forecast and recover a lost reply.
+- **Next.js?** [Connect the invoice handler to an App Router session](https://github.com/primitivesystemsdev/nextjs-background-jobs/tree/c3c104214c82f97165c008e2fe5c8ee23f46aa96/invoice/next) or [build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) with signed setup checks. A [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md) is also available.
+- **Coding agent?** [Preview the worker skill with GitHub CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker). [Read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md) are also available.
+
+Finish requests saved by 0.6.x on patched Node 24 with the original files. To start on Node 26, give new work a separate queue. The Node template and SDK walkthroughs still use Node 24.
 
 ## Finish a report after the caller exits
 
@@ -47,7 +51,7 @@ Keep existing 0.6.x workers and their queues on Node 24. Start a new queue for n
 If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
@@ -76,7 +80,7 @@ Run one process per queue on the app's private local disk. Ctrl-C lets an active
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.7.0 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
 node worker.mjs work november &&
@@ -95,6 +99,9 @@ Hosted jobs run without outbound network access. Send a small input for a long c
 
 | Your stack | Working example |
 | --- | --- |
+| Epic Stack | [Recover a restock request with one command on Node 22.24](https://github.com/primitivesystemsdev/epic-stack-with-primitive#check-recovery-without-installing-packages). The mock runs without installing packages. |
+| Shopify React Router | [Save a product price event and handle a duplicate delivery](https://github.com/primitivesystemsdev/examples/tree/main/examples/shopify-price-event) |
+| Streamlit | [Recover the same forecast in a new tab](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#can-a-streamlit-forecast-finish-after-the-tab-closes) |
 | TypeScript or Node.js | [Submit a job and verify a download with the SDK](https://github.com/primitivesystemsdev/typescript-sdk) |
 | shadcn CLI | [Connect a report worker to a private download route](https://github.com/primitivesystemsdev/examples/blob/009df682127ecd857dcdad78ee07d402546f82e4/examples/own-function/README.md#install-the-report-in-an-existing-app) in one install, or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
 | MCP | [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
@@ -102,7 +109,7 @@ Hosted jobs run without outbound network access. Send a small input for a long c
 | Express | [Stop the API, finish a CSV in a worker and download it after restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/express-export) |
 | Fastify | [Upload a CSV, stop the app and read the completed comparison](https://github.com/primitivesystemsdev/examples/blob/main/examples/fastify-report/README.md#upload-a-csv-from-a-form) |
 | Flask | [Return 202 and let a separate CLI process finish the export](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#how-can-flask-return-202-before-the-worker-starts) |
-| Hono | [Return HTTP 202 and recover a lost receipt](https://github.com/primitivesystemsdev/examples/tree/main/hono) |
+| Hono | [Save a stock report, check the owner and handle a changed count](https://github.com/primitivesystemsdev/examples/tree/main/examples/stock-report) |
 | FastAPI | [Start a TypeScript forecast from Python and recover it after a restart](https://github.com/primitivesystemsdev/examples/tree/main/python) |
 | Pydantic AI | [Approve a calculation and check it in a new chat](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#restart-the-app-immediately-after-approval) |
 | Vercel AI SDK | [Ask for approval and resume a long-running tool in another session](https://github.com/primitivesystemsdev/examples/tree/main/ai-sdk-worker) |
