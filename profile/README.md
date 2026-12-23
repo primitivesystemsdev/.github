@@ -8,7 +8,9 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 A customer clicks **Export** and closes the tab. Can a different process finish the file?
 
-Try the [SQLite worker on npm](https://www.npmjs.com/package/@primitivesystemsdev/first-worker/v/0.1.1) with Node 24.20+ on the 24.x line and npm 11. In a monorepo, choose a private directory where `first-export` won't match a workspace pattern. `--workspaces=false` keeps npm in the directory you chose. The command stops if `first-export` already exists.
+**Starting a new project?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker). Save a request, close the terminal and let the next process find it. The tests run on Node 24.20+ (24.x) without an npm install. In VS Code you can also run the November export from the task menu.
+
+Already have a project? Try the [SQLite worker on npm](https://www.npmjs.com/package/@primitivesystemsdev/first-worker/v/0.1.1) with Node 24.20+ on the 24.x line and npm 11. In a monorepo, choose a private directory where `first-export` won't match a workspace pattern. `--workspaces=false` keeps npm in the directory you chose. The command stops if `first-export` already exists.
 
 ```sh
 npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.1.1 --init &&
@@ -35,8 +37,11 @@ Primitive fits a long calculation driven by a small input. The worker has no gen
 | shadcn CLI | [Add a CSV recovery test to an existing Node app](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
 | MCP | [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
 | GitHub Actions | [Pass a report ID to a later job and check the result](https://github.com/primitivesystemsdev/examples/tree/main/examples/inventory-action) |
+| Express | [Stop the API, finish a CSV in a worker and download it after restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/express-export) |
+| Flask | [Return 202 and let a separate CLI process finish the export](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#how-can-flask-return-202-before-the-worker-starts) |
 | Hono | [Return HTTP 202 and recover a lost receipt](https://github.com/primitivesystemsdev/examples/tree/main/hono) |
 | FastAPI | [Start a TypeScript forecast from Python and recover it after a restart](https://github.com/primitivesystemsdev/examples/tree/main/python) |
+| Pydantic AI | [Approve a calculation and check it in a new chat](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#restart-the-app-immediately-after-approval) |
 | Vercel AI SDK | [Ask for approval and resume a long-running tool in another session](https://github.com/primitivesystemsdev/examples/tree/main/ai-sdk-worker) |
 | Vercel Workflow | [Wake a sleeping workflow to check a calculation](https://github.com/primitivesystemsdev/examples/tree/main/workflow-devkit) |
 | Next.js and PostgreSQL | [Use signed sessions to protect a 100,000-row CSV](https://github.com/primitivesystemsdev/examples/tree/main/saas-starter) |
