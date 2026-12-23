@@ -6,19 +6,44 @@ Primitive runs TypeScript background jobs. Your server saves the request, return
 
 ## Adding your first background worker?
 
-- **New project?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
+Try a TypeScript worker from an empty folder with Node 24.20+ on 24.x and npm 11. The first command downloads [first-worker 0.6.0](https://github.com/primitivesystemsdev/examples/blob/1e8b26259172fffb306124ded5663e2909251362/examples/first-worker-package/README.md#run-your-first-typescript-job). Everything runs locally, without an account.
+
+```sh
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init --example &&
+cd invoice-worker
+```
+
+Open `report.mts`. It adds up three invoice amounts in cents. Preview the answer, then save the same input in SQLite.
+
+```sh
+node first-job/worker.mjs preview < sample.json &&
+node first-job/worker.mjs request demo-1 < sample.json
+```
+
+When you see `pending`, close the terminal. Open a new one in `invoice-worker/`.
+
+```sh
+node first-job/worker.mjs work-next --id demo-1 &&
+node first-job/worker.mjs result demo-1
+```
+
+You should get the same `{"count":3,"total":250}` as the preview. In a real app, keep a sum this small inline. Move a slow report to the worker when it needs to finish after the caller exits.
+
+- **Have a function already?** [Queue your own report](#finish-a-report-after-the-caller-exits) or [run a worker from your editor or dev server](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/README.md#choose-how-to-run-the-worker).
+- **Prefer to clone a repo?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
 - **Python?** [Create a FastAPI project with uvx](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/README.md#create-an-editable-project) and finish a stock forecast after the server stops.
 - **Next.js?** [Build a private CSV export](https://github.com/primitivesystemsdev/nextjs-background-jobs#run-locally) with signed setup checks or use the [registry setup](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/main/registry/README.md).
 - **Coding agent?** [Preview the worker skill with GitHub CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker) or [connect the read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md).
 
 ## Finish a report after the caller exits
 
-Use Node 24.20+ on 24.x and npm 11. The first command downloads first-worker 0.5.0 ([package guide](https://github.com/primitivesystemsdev/examples/blob/38e545f6ab01541523346a5e35d29e4907dc1a9a/examples/first-worker-package/README.md#run-a-function-from-your-app)). The worker runs locally and saves requests and results in SQLite.
+<details>
+<summary>Use a TypeScript function from your app</summary>
 
 If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.5.0 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
@@ -39,13 +64,15 @@ node first-job-reports/worker.mjs serve
 
 Run one process per queue on the app's private local disk. Ctrl-C lets an active job finish. For the default `first-job/` directory on a Linux VPS, [use the systemd user unit](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/systemd/README.md).
 
+</details>
+
 <details>
 <summary>Try a 100,000-row CSV export without writing a function</summary>
 
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.5.0 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.6.0 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
 node worker.mjs work-next &&
