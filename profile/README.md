@@ -8,14 +8,15 @@ Use the local SQLite worker when your app and worker share one machine with pers
 
 ## Adding your first background worker?
 
-Try a TypeScript worker in a fresh private folder. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x with npm 11. Check `node --version` in both terminals. npm downloads [first-worker 0.8.1](https://github.com/primitivesystemsdev/examples/blob/691886083fd218f9f97b01fe2da354ae21c160e6/examples/first-worker-package/README.md#run-your-first-typescript-job). The example runs locally without an account. Stop if `invoice-worker/` exists or a command fails.
+Try a TypeScript worker in a fresh private folder. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x with npm 11. Check `node --version` in both terminals. npm downloads [first-worker 0.9.0](https://github.com/primitivesystemsdev/examples/blob/3faa6a3e27116377d861639d9469af1fa2569dec/examples/first-worker-package/README.md#run-your-first-typescript-job). The example runs locally without an account. Stop if `invoice-worker/` exists or a command fails.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init --example &&
-cd invoice-worker
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.9.0 --init --example &&
+cd invoice-worker &&
+pwd
 ```
 
-Review `report.mts` and `first-job/job.json`. Preview adds three invoice amounts in cents. The next command saves the input in SQLite.
+Save the printed path. Review `report.mts` and `first-job/job.json`. Preview adds three invoice amounts in cents. The next command saves the input in SQLite.
 
 ```sh
 node first-job/worker.mjs preview < sample.json &&
@@ -24,16 +25,19 @@ node first-job/worker.mjs request demo-1 < sample.json
 
 Lost the reply? Repeat just the `request` line with `demo-1` and the same input bytes. If you change the amounts, use a new ID. If the request fails, stop.
 
-After `pending`, close the terminal and open a new one in `invoice-worker/`. For `succeeded`, run just the `result` line.
+After `pending`, close the terminal. Open another one in the directory you saved. Check how many requests are waiting, then finish this invoice. If the receipt already says `succeeded`, run just the `result` line.
 
 ```sh
+node first-job/worker.mjs summary &&
 node first-job/worker.mjs work-next --id demo-1 &&
 node first-job/worker.mjs result demo-1
 ```
 
-You should get the same `{"count":3,"total":250}` as the preview. In a real app, keep a sum this small inline. Move a slow report to the worker when it needs to finish after the caller exits.
+In this fresh queue, expect `{"pending":1,"completed":0}` and then the same `{"count":3,"total":250}` as the preview. Run `node first-job/worker.mjs summary` again to see one completed request. [Counts cover the whole queue](https://github.com/primitivesystemsdev/examples/blob/3faa6a3e27116377d861639d9469af1fa2569dec/examples/first-worker-package/README.md#how-many-jobs-are-left). Use the original ID to check an individual job.
 
-For HTTP, run `node --test route.test.mjs` in `invoice-worker/` before editing the report. The [generated handler](https://github.com/primitivesystemsdev/examples/blob/691886083fd218f9f97b01fe2da354ae21c160e6/examples/invoice-job/route.md) saves the request before returning 202. Retry with a different amount under the same ID and it returns 409.
+In a real app, keep a sum this small inline. Move a slow report to the worker when it needs to finish after the caller exits.
+
+For HTTP, run `node --test route.test.mjs` in `invoice-worker/` before editing the report. The [generated handler](https://github.com/primitivesystemsdev/examples/blob/3faa6a3e27116377d861639d9469af1fa2569dec/examples/invoice-job/route.md) saves the request before returning 202. Retry with a different amount under the same ID and it returns 409.
 
 - **Have a function already?** [Queue your own report](#finish-a-report-after-the-caller-exits). Later, you can [run the worker from your editor or dev server](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/README.md#choose-how-to-run-the-worker).
 - **Prefer to clone a repo?** [Use the Node.js template](https://github.com/primitivesystemsdev/node-background-worker) to build a CSV worker without an npm install.
@@ -51,7 +55,7 @@ Finish requests saved by 0.6.x on patched Node 24 with the original files. To st
 If you cloned our examples, start in [`examples/own-function`](https://github.com/primitivesystemsdev/examples/tree/main/examples/own-function), or substitute your app's path, export name and sample file. Use a trusted, repeatable ESM function that Node can load directly. In a CommonJS package, use `.mts` for TypeScript. Keep each JSON input and output within 256 KiB.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init --from ./src/report.ts#buildReport --name reports &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.9.0 --init --from ./src/report.ts#buildReport --name reports &&
 node first-job-reports/worker.mjs request report-1 < sample.json
 ```
 
@@ -80,14 +84,15 @@ Run one process per queue on the app's private local disk. Ctrl-C lets an active
 Start in an empty private folder outside any npm workspace.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.8.1 --init &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.9.0 --init &&
 cd first-export &&
 node worker.mjs request november 2026-11 &&
+node worker.mjs summary &&
 node worker.mjs work november &&
 (set -C && node worker.mjs csv november > november.csv)
 ```
 
-Open `november.csv` in that directory. Run `node worker.mjs work-next` and expect `idle`. [Keep the worker and edit the export](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit).
+The count should show one pending export before the worker runs. Open `november.csv` in that directory. Run `node worker.mjs work-next` and expect `idle`. [Keep the worker and edit the export](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#keep-a-worker-you-can-edit).
 
 </details>
 
