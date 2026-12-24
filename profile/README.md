@@ -8,9 +8,9 @@ Save the request and give the customer a receipt. A separate worker can finish t
 
 **Why did a 15-second report take 62 seconds?** It spent 47 seconds in the queue. [Try the six reports in your browser](https://primitivesystemsdev.github.io/examples/) and change the number of workers. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
 
-- **Node.js** — [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/a39fda72184d5cc11301ab0becb9200f41e90e98#start-here).
+- **Node.js** — [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#start-here). [Test your own function](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#test-your-own-function-without-draining-the-queue) in VS Code or a terminal while pending jobs stay in the queue.
 - **Django** — [Run the Django 6.1.4 request demo](https://github.com/primitivesystemsdev/examples/releases/tag/django-request-434a48f0). See [when `enqueue()` blocks your view](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md) and recover an invoice match after losing the reply.
-- **FastAPI** — [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#try-a-restart).
+- **FastAPI** — [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#try-a-restart).
 - **Serverless** — Local files can disappear between calls. Use the forecast below to [test a standalone TypeScript job locally](#what-if-my-app-is-serverless). Primitive runs self-contained TypeScript calculations outside the request. Keep your web app and its data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
 
 The Node.js, Django and FastAPI examples share a private SQLite queue between the app and worker. Use one worker per queue on the same persistent disk as the app.
@@ -63,7 +63,7 @@ After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds,
 ## Connect your app
 
 - **Node.js** — [Run your own TypeScript function](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) or [return HTTP 202 after saving an invoice](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function). Save the owner, ID and original bytes. Check access on each read. [Confirm a lost reply](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) before running anything.
-- **FastAPI** — [Use existing handlers](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#already-have-the-invoices-on-your-server), [add a report router](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/app_jobs/README.md#connect-your-existing-app) or [keep the Full Stack FastAPI Template’s sign-in](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/full-stack-fastapi.md).
+- **FastAPI** — [Use existing handlers](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#already-have-the-invoices-on-your-server), [add a report router](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/app_jobs/README.md#connect-your-existing-app) or [keep the Full Stack FastAPI Template’s sign-in](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/full-stack-fastapi.md). If the worker lives in `app/`, import `ReportHandoff` from `app.handoff`.
 - **Linux VPS** — [Keep a worker running with systemd](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/systemd/README.md) or [use PM2](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/pm2/README.md).
 
 **Existing queue?** Keep the original files, IDs and worker. Installing a newer CLI won’t update them. `confirm` needs a function or invoice worker from 0.11.0 or later. Finish 0.6.x requests on patched Node 24 and use a fresh queue for Node 26. The Node template and SDK walkthroughs use Node 24.
@@ -94,7 +94,7 @@ After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds,
 | Symptom | First check |
 | --- | --- |
 | BullMQ reports a stalled job | [Compare timer delays with lock renewal errors](https://github.com/primitivesystemsdev/worker-delay#which-bullmq-error-did-you-see) on the worker that started the job. |
-| A retry produced an identical CSV | [Count committed writes](https://github.com/primitivesystemsdev/examples/blob/main/docs/retry-report.md). Two writes can produce the same bytes. |
+| A retry produced an identical CSV | [Run both retries in your browser](https://primitivesystemsdev.github.io/examples/retry/) and compare the saved IDs. Then [count committed writes](https://github.com/primitivesystemsdev/examples/blob/main/docs/retry-report.md) in your worker. |
 | Cron succeeded but today's report is missing | [Check the promised date in Postgres](https://github.com/primitivesystemsdev/examples/blob/main/docs/daily-inventory.md#why-did-cron-succeed-when-todays-report-is-missing). An older report may have finished instead. |
 
 Already running jobs? [Check for missing or repeated runs offline in Nushell](https://github.com/nushell/nu_scripts/tree/bcc1b2328fb1fa20340951701c1fe9cf3f9e1c24/modules/primitive).
