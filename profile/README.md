@@ -7,7 +7,7 @@ A customer asks for a report and closes the tab. How do you make sure it’s rea
 Save the request and give the customer a receipt. A separate worker can finish the job after the app stops. Try it locally with the stack you use.
 
 - **Node.js** — [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/a39fda72184d5cc11301ab0becb9200f41e90e98#start-here).
-- **Django** — [Match an invoice](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/README.md#start-from-an-empty-folder) with a 35 KB project. See [why a view can still wait after commit](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md).
+- **Django** — [Run the Django 6.1.4 request demo](https://github.com/primitivesystemsdev/examples/releases/tag/django-request-434a48f0). See [when `enqueue()` blocks your view](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md) and recover an invoice match after losing the reply.
 - **FastAPI** — [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#try-a-restart).
 - **Serverless** — Local files can disappear between calls. Use the forecast below to [test a standalone TypeScript job locally](#what-if-my-app-is-serverless). Primitive runs self-contained TypeScript calculations outside the request. Keep your web app and its data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
 
