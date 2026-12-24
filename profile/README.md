@@ -4,19 +4,25 @@
 
 A customer asks for a report and closes the tab. How do you make sure it’s ready when they come back?
 
-Save the request before replying and give the customer a receipt. Primitive runs self-contained TypeScript jobs outside the request. You can try the calculation locally before choosing where to run it.
+Save the request and give the customer a receipt. A separate worker can finish the job after the app stops. Try it locally with the stack you use.
 
-- **One machine with persistent disk** — Run the app and worker against the same private SQLite file. Try a [Node.js CSV export](https://github.com/primitivesystemsdev/node-background-worker/tree/a39fda72184d5cc11301ab0becb9200f41e90e98#start-here) or [FastAPI invoice match](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#try-a-restart).
-- **Serverless** — Local files can disappear between calls. Use the forecast below to [test a standalone job locally](#what-if-my-app-is-serverless). For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
+- **Node.js** — [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/a39fda72184d5cc11301ab0becb9200f41e90e98#start-here).
+- **Django** — [Match an invoice](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/README.md#start-from-an-empty-folder) with a 35 KB project. See [why a view can still wait after commit](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md).
+- **FastAPI** — [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#try-a-restart).
+- **Serverless** — Local files can disappear between calls. Use the forecast below to [test a standalone TypeScript job locally](#what-if-my-app-is-serverless). Primitive runs self-contained TypeScript calculations outside the request. Keep your web app and its data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
+
+The Node.js, Django and FastAPI examples share a private SQLite queue between the app and worker. Both need the same persistent disk on one machine.
+
+**Using Codex or Claude Code?** Preview the [Node.js](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker), [Django](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-django-worker) or [FastAPI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-fastapi-worker) guide. You can [download one guide](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.15.0) for an offline project.
 
 ## Run a stock forecast after closing the terminal
 
-How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/9151a0cc2e337bb39be06ed833c7dce0af6264a2/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
+How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/e468c1d48883b3864a82cbc10b29fec8a86ce637/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
 
 Start in an empty private folder with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in both terminals. npm downloads the CLI.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.14.0 --init --forecast &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.15.0 --init --forecast &&
 cd forecast-worker &&
 pwd
 ```
@@ -48,7 +54,7 @@ Expect `{"trials":10000,"stockouts":623,"totalShortfall":9774}`. Demand exceeded
 
 ## What if my app is serverless?
 
-After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds, stay in `forecast-worker/`. [Stage and compare it](https://github.com/primitivesystemsdev/examples/blob/9151a0cc2e337bb39be06ed833c7dce0af6264a2/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) using `demo-1` instead of `report-1`. Keep `measure` as the job name. Look for `"matchesSavedResult":true`. This runs locally and uploads nothing.
+After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds, stay in `forecast-worker/`. [Stage and compare it](https://github.com/primitivesystemsdev/examples/blob/e468c1d48883b3864a82cbc10b29fec8a86ce637/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) using `demo-1` instead of `report-1`. Keep `measure` as the job name. Look for `"matchesSavedResult":true`. This runs locally and uploads nothing.
 
 [Hosted jobs](https://primitivesystems.dev/limits) take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
 
@@ -57,7 +63,6 @@ After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds,
 - **Node.js** — [Run your own TypeScript function](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) or [return HTTP 202 after saving an invoice](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function). Save the owner, ID and original bytes. Check access on each read. [Confirm a lost reply](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) before running anything.
 - **FastAPI** — [Use existing handlers](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/faf8fee484daf790b4efff94d941401389cb1d72#already-have-the-invoices-on-your-server), [add a report router](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/app_jobs/README.md#connect-your-existing-app) or [keep the Full Stack FastAPI Template’s sign-in](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/full-stack-fastapi.md).
 - **Linux VPS** — [Keep a worker running with systemd](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/systemd/README.md) or [use PM2](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/pm2/README.md).
-- **Project skills** — Preview the [Node.js](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker) or [FastAPI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-fastapi-worker) skill before installing.
 
 **Existing queue?** Keep the original files, IDs and worker. Installing a newer CLI won’t update them. `confirm` needs a function or invoice worker from 0.11.0 or later. Finish 0.6.x requests on patched Node 24 and use a fresh queue for Node 26. The Node template and SDK walkthroughs use Node 24.
 
@@ -67,7 +72,7 @@ After the [forecast](#run-a-stock-forecast-after-closing-the-terminal) succeeds,
 | Shopify React Router | [Save a product price event and handle a duplicate delivery](https://github.com/primitivesystemsdev/examples/tree/main/examples/shopify-price-event) |
 | Streamlit | [Recover the same forecast in a new tab](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#can-a-streamlit-forecast-finish-after-the-tab-closes) |
 | TypeScript or Node.js | [Submit a job and verify a download with the SDK](https://github.com/primitivesystemsdev/typescript-sdk) |
-| shadcn CLI | [Connect a report worker to a private download route](https://github.com/primitivesystemsdev/examples/blob/9151a0cc2e337bb39be06ed833c7dce0af6264a2/examples/own-function/README.md#install-the-report-in-an-existing-app) in one install, or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
+| shadcn CLI | [Connect a report worker to a private download route](https://github.com/primitivesystemsdev/examples/blob/e468c1d48883b3864a82cbc10b29fec8a86ce637/examples/own-function/README.md#install-the-report-in-an-existing-app) in one install, or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
 | MCP | [Connect read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md) · [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
 | GitHub Actions | [Pass a report ID to a later job and check the result](https://github.com/primitivesystemsdev/examples/tree/main/examples/inventory-action) |
 | Express | [Stop the API, finish a CSV in a worker and download it after restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/express-export) |
