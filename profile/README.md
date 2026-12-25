@@ -2,39 +2,43 @@
 
 # Primitive
 
-**Can a background job finish after the app exits?**
+**Can a background job finish after your app exits?**
 
-One process saves an invoice job and exits without reading the reply. A worker picks up the same request. Try it locally with GitHub CLI on macOS or Linux and Node 24.24+ on 24.x or 26.15.1+ on 26.x.
+Try it with three invoice amounts. The app saves the request and exits before reading the reply. A worker picks up the job. When you come back, you can check the total without submitting it again.
 
-Check `gh extension list` first. If `gh-first-worker` is missing, [review v1.6.0](https://github.com/primitivesystemsdev/gh-first-worker/releases/tag/v1.6.0) and install it.
+The demo runs locally with SQLite. If your app has no persistent disk, [Primitive can run your TypeScript calculation](#what-if-my-app-is-serverless) for up to an hour per attempt. It takes non-sensitive JSON and runs without network access. Python and SQLite stay on your machine.
+
+For the local demo, use GitHub CLI on macOS or Linux and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Check `gh extension list` first. If `primitivesystemsdev/gh-first-worker` is missing, [review v1.7.0](https://github.com/primitivesystemsdev/gh-first-worker/releases/tag/v1.7.0) and install it.
 
 ```sh
-gh extension install primitivesystemsdev/gh-first-worker --pin v1.6.0
+gh extension install primitivesystemsdev/gh-first-worker --pin v1.7.0
 ```
 
-With [v1.4.0 through v1.6.0](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#install) installed, run the demo offline.
+With [v1.4.0 through v1.7.0](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#install) installed, run the demo offline.
 
 ```sh
 gh first-worker demo
 ```
 
-Expect `pending`, then `succeeded` with three invoices totaling 250 cents. The demo removes its temporary queue. To keep a job, [run a stock forecast](#run-a-stock-forecast-after-closing-the-terminal) or use a function you already have.
+Expect `pending`, then `succeeded` and a total of 250 cents. The demo removes its temporary queue.
+
+Want the worker ready before the request arrives? With v1.7.0 (`c5898314`), run `gh first-worker demo --wait`. Look for `"workerReadyBeforeRequest":true` and one completed job. To keep the files, [run it in two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#run-the-waiting-worker-yourself) or [try a stock forecast](#run-a-stock-forecast-after-closing-the-terminal).
 
 ## Add your first worker
 
-- **Coding agent** · Use `gh skill` to [preview the TypeScript worker guide](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#try-a-report-with-a-coding-agent). Or [choose a guide for Node.js, FastAPI, Django, Pydantic AI or Next.js](https://primitivesystemsdev.github.io/examples/skills/). You can also [download the 1.27.0 guides](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.27.0). Next.js has a separate download.
-- **Your TypeScript function** · [Try trusted code before setup](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#try-your-function-before-setup) with `gh first-worker try` in v1.5.0 through v1.6.0. Use synthetic input. The function runs with your permissions. Then [move it out of the request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) on one machine.
-- **VS Code** · Run `gh first-worker invoice --vscode` in an empty folder. [Save a job](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#try-a-worker-in-vs-code), close the editor and check the same invoice later. No npm required.
-- **Queue time** · A 15-second report takes 62 seconds if it waits 47 in the queue. [Change the worker count in your browser](https://primitivesystemsdev.github.io/examples/) or [replay your timings](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#will-one-worker-be-enough) with GitHub CLI. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
+- **Coding agent** · Use `gh skill` to [preview the TypeScript worker guide](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-a-report-with-a-coding-agent). Or [choose a guide for Node.js, FastAPI, Django, Pydantic AI or Next.js](https://primitivesystemsdev.github.io/examples/skills/). You can also [download the 1.28.0 guides](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.28.0). Next.js has a separate download.
+- **Your TypeScript function** · [Try trusted code before setup](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-your-function-before-setup) with `gh first-worker try` in v1.5.0 through v1.7.0. Use synthetic input. The function runs with your permissions. Then [move it out of the request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) on one machine.
+- **VS Code** · Run `gh first-worker invoice --vscode` in an empty folder. [Save a job](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-a-worker-in-vs-code), close the editor and check the same invoice later. No npm required.
+- **Queue time** · A 15-second report takes 62 seconds if it waits 47 in the queue. [Change the worker count in your browser](https://primitivesystemsdev.github.io/examples/) or [replay your timings](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#will-one-worker-be-enough) with GitHub CLI. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
 
 ## Pick your stack
 
 - **Node.js** · [Finish a report in another terminal](https://github.com/primitivesystemsdev/examples/releases/tag/report-worker-10069f7c) with just Node. [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/eb38b9d9165ba781038dfdf7103ea928cd397c19#start-here) or [test your own function](https://github.com/primitivesystemsdev/node-background-worker/tree/eb38b9d9165ba781038dfdf7103ea928cd397c19#test-your-own-function-without-draining-the-queue) while pending jobs stay in the queue.
 - **Python** · [Retry a CSV write after losing the reply](https://primitivesystemsdev.github.io/examples/retry/#python) and count the saved copies. Or [approve a timesheet and finish it after a restart](https://github.com/primitivesystemsdev/examples/releases/tag/python-batch-0e1ad15e) with SQLite.
 - **Django** · [Run the Django 6.1.4 request demo](https://github.com/primitivesystemsdev/examples/releases/tag/django-request-434a48f0). See [when `enqueue()` blocks your view](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md) and recover an invoice match after losing the reply.
-- **FastAPI** · [See what survives a restart after HTTP 202](https://primitivesystemsdev.github.io/examples/fastapi/). [With the Python extension](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/6884c3a3a791dfec690b877f6d0dbb6b59f70b2f/README.md#install), run `gh fastapi-worker demo` without FastAPI. With v1.1.0, FastAPI and Pydantic 2, [`gh fastapi-worker compare`](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/6884c3a3a791dfec690b877f6d0dbb6b59f70b2f/README.md#what-happens-if-the-process-stops-after-fastapi-sends-202) shows which work survives an interrupted process. [Ask your agent about BackgroundTasks](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/6884c3a3a791dfec690b877f6d0dbb6b59f70b2f/README.md#ask-a-coding-agent-about-backgroundtasks).
+- **FastAPI** · [See what survives a restart after HTTP 202](https://primitivesystemsdev.github.io/examples/fastapi/). [With the Python extension](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/a719222ab94e42b4eafa2e36e28f0df45882bdf4/README.md#install), run `gh fastapi-worker demo` without FastAPI. v1.2.0 adds a standalone runner you can [try in two terminals](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/a719222ab94e42b4eafa2e36e28f0df45882bdf4/README.md#try-it-in-two-terminals). With either v1.1.0 or v1.2.0 plus FastAPI and Pydantic 2, [`gh fastapi-worker compare`](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/a719222ab94e42b4eafa2e36e28f0df45882bdf4/README.md#what-happens-if-the-process-stops-after-fastapi-sends-202) shows which work survives an interrupted process. [Ask your agent about BackgroundTasks](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/a719222ab94e42b4eafa2e36e28f0df45882bdf4/README.md#ask-a-coding-agent-about-backgroundtasks).
 - **PDF exports** · [Download an invoice report after the FastAPI app restarts](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/b1a64107a73fc765e40ccc5d96467e3bb11a7561/pdf_export). The worker renders the file. The app checks access on each download.
-- **Serverless** · Local files can disappear between calls. If you already finished a TypeScript report on your machine, [compare a local Primitive job with your saved result](https://github.com/primitivesystemsdev/gh-first-worker/blob/d155df1eab39871637c40c7fc1c470c2c4e9fbb5/README.md#try-a-finished-report-as-a-primitive-job) before choosing a host. Or [try the forecast](#what-if-my-app-is-serverless). Keep your web app and data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
+- **Serverless** · Local files can disappear between calls. If you already finished a TypeScript report on your machine, [compare a local Primitive job with your saved result](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-a-finished-report-as-a-primitive-job) before choosing a host. Keep your web app and data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
 
 For local workers, keep each private SQLite queue on your app's persistent disk and run one worker per queue.
 
