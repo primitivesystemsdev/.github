@@ -2,9 +2,13 @@
 
 # Primitive
 
-Save a customer’s report request, return a receipt and let a separate worker finish the job after your app stops. [Run a first job locally](#run-a-stock-forecast-after-closing-the-terminal) without an account.
+If a calculation takes longer than a web request, save the input before you reply. A worker can finish the calculation after the user closes the tab.
 
-**Using a coding agent?** [Choose a guide for Node.js, FastAPI, Django or Next.js](https://primitivesystemsdev.github.io/examples/skills/). Preview it and see where GitHub CLI will install it. For Node.js, FastAPI and Django, you can also [download a ZIP for offline use](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.22.0).
+**Already have a function?** [Run your own TypeScript function](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) on one machine with a persistent disk. Check the answer in a second terminal. Or [try a stock forecast](#run-a-stock-forecast-after-closing-the-terminal) without an account.
+
+**Using a coding agent?** [Choose a guide for Node.js, FastAPI, Django or Next.js](https://primitivesystemsdev.github.io/examples/skills/). For the first three, [download a ZIP for offline use](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.23.0).
+
+**Using GitHub CLI?** The [first-worker extension](https://github.com/primitivesystemsdev/gh-first-worker/releases/tag/v1.0.0) can [create a local worker](https://github.com/primitivesystemsdev/gh-first-worker/blob/054fade4a2cf0962a2c96ce24ead772d894fad27/README.md) without npm.
 
 **Why did a 15-second report take 62 seconds?** It spent 47 seconds in the queue. [Try the six reports in your browser](https://primitivesystemsdev.github.io/examples/) and change the number of workers. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
 
@@ -18,12 +22,12 @@ In each of these local examples, the caller and worker share a private SQLite qu
 
 ## Run a stock forecast after closing the terminal
 
-How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
+How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
 
 Start in an empty private folder outside your app with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in every terminal. npm downloads the CLI.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.23.0 --init --forecast &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.24.0 --init --forecast &&
 pwd -P
 ```
 
@@ -50,13 +54,15 @@ node forecast-worker/first-job/worker.mjs work-checked demo-1 < forecast-worker/
 node forecast-worker/first-job/worker.mjs result-checked demo-1 < forecast-worker/sample.json
 ```
 
-On any error, stop and check the [original worker and its input](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/docs/worker-after-restart.md). An older worker may need different commands.
+On any error, stop and check the [original worker and its input](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/docs/worker-after-restart.md). An older worker may need different commands.
 
 Expect `{"trials":10000,"stockouts":623,"totalShortfall":9774}`. Demand exceeded stock in 623 months.
 
 ## What if my app is serverless?
 
-After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
+Does your own function take more than 30 seconds? [Compare it offline with a longer timeout](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/examples/first-worker-package/README.md#stage-a-job-that-takes-over-30-seconds). Check the estimated credit for one attempt before you deploy.
+
+After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
 
 [Hosted jobs](https://primitivesystems.dev/limits) take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
 
@@ -64,7 +70,7 @@ After `demo-1` succeeds, leave the worker and its queue in place. From the same 
 
 [Change the finish time and see when a GET returns the result](https://primitivesystemsdev.github.io/examples/accepted/). Then try the same sequence with the worker you just installed.
 
-The 0.23.0 setup above includes a [Fetch handler](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-job.md#let-a-web-request-start-work). Review `forecast-worker/route-demo.mjs` and `forecast-worker/first-job/route.mjs`. From the printed path, save a second forecast once. This POST uses a synthetic account and opens no port.
+The 0.24.0 setup above includes a [Fetch handler](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/examples/first-job.md#let-a-web-request-start-work). Review `forecast-worker/route-demo.mjs` and `forecast-worker/first-job/route.mjs`. From the printed path, save a second forecast once. This POST uses a synthetic account and opens no port.
 
 ```sh
 (cd forecast-worker && node route-demo.mjs save)
@@ -83,7 +89,7 @@ node forecast-worker/first-job/worker.mjs work-checked route-demo-1 < forecast-w
 (cd forecast-worker && node route-demo.mjs read)
 ```
 
-- **Node.js** — [Run your own TypeScript function](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) or [return HTTP 202 after saving an invoice](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function). Save the owner, ID and original bytes. Check access on each read. [Confirm a lost reply](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) before running anything.
+- **Node.js** · [Return HTTP 202 after saving an invoice](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function). Save the owner, ID and original bytes. Check access on each read. [Confirm a lost reply](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) before running anything.
 - **FastAPI** — [Use existing handlers](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#already-have-the-invoices-on-your-server), [add a report router](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/app_jobs/README.md#connect-your-existing-app) or [keep the Full Stack FastAPI Template’s sign-in](https://github.com/primitivesystemsdev/examples/blob/main/python/first_worker/full-stack-fastapi.md). If the worker lives in `app/`, import `ReportHandoff` from `app.handoff`.
 - **Linux VPS** — [Keep a worker running with systemd](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/systemd/README.md) or [use PM2](https://github.com/primitivesystemsdev/examples/blob/main/examples/own-function/pm2/README.md).
 
@@ -96,7 +102,7 @@ node forecast-worker/first-job/worker.mjs work-checked route-demo-1 < forecast-w
 | Streamlit | [Recover the same forecast in a new tab](https://github.com/primitivesystemsdev/examples/blob/main/python/README.md#can-a-streamlit-forecast-finish-after-the-tab-closes) |
 | TypeScript or Node.js | [Submit a job and verify a download with the SDK](https://github.com/primitivesystemsdev/typescript-sdk) |
 | Railway cron | [Check a daily report in Postgres](https://github.com/primitivesystemsdev/examples/blob/1ff78a498d053ac3b4f5fa9cdf152201daf901b3/docs/daily-inventory.md#run-a-scheduled-report-on-railway) before enabling scheduled runs |
-| shadcn CLI and MCP | [Install a report worker](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/examples/own-function/README.md#install-the-report-in-an-existing-app) and check a lost reply, [find both examples from your editor](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/docs/shadcn.md) or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
+| shadcn CLI and MCP | [Install a report worker](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/examples/own-function/README.md#install-the-report-in-an-existing-app) and check a lost reply, [search the GitHub registry directly](https://github.com/primitivesystemsdev/examples/blob/aa8db6b634da4160b363721af83cf71e3fdf19e5/docs/shadcn.md#search-github-without-changing-the-project) or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
 | MCP | [Connect read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md) · [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
 | Coding agents | Try First Worker in [Codex](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-codex), [Copilot CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-copilot-cli) or [Claude Code](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-worker-in-claude-code) |
 | GitHub Actions | [Pass a report ID to a later job and check the result](https://github.com/primitivesystemsdev/examples/tree/main/examples/inventory-action) |
