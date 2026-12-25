@@ -4,12 +4,12 @@
 
 Save a customer’s report request, return a receipt and let a separate worker finish the job after your app stops. [Run a first job locally](#run-a-stock-forecast-after-closing-the-terminal) without an account.
 
-**Using a coding agent?** [Choose a guide for Node.js, FastAPI, Django or Next.js](https://primitivesystemsdev.github.io/examples/skills/). Preview it and see where GitHub CLI will install it. For Node.js, FastAPI and Django, you can also [download a ZIP for offline use](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.21.0).
+**Using a coding agent?** [Choose a guide for Node.js, FastAPI, Django or Next.js](https://primitivesystemsdev.github.io/examples/skills/). Preview it and see where GitHub CLI will install it. For Node.js, FastAPI and Django, you can also [download a ZIP for offline use](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.22.0).
 
 **Why did a 15-second report take 62 seconds?** It spent 47 seconds in the queue. [Try the six reports in your browser](https://primitivesystemsdev.github.io/examples/) and change the number of workers. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
 
 - **Node.js** · [Finish a report in another terminal](https://github.com/primitivesystemsdev/examples/releases/tag/report-worker-10069f7c) with just Node. [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#start-here). [Test your own function](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#test-your-own-function-without-draining-the-queue) in VS Code or a terminal while pending jobs stay in the queue.
-- **Python** · [Approve a timesheet and finish it after a restart](https://github.com/primitivesystemsdev/examples/releases/tag/python-batch-0e1ad15e) with Python and SQLite.
+- **Python** · [Retry a CSV write after losing the reply](https://primitivesystemsdev.github.io/examples/retry/#python). Download one file and count the saved copies, or [approve a timesheet and finish it after a restart](https://github.com/primitivesystemsdev/examples/releases/tag/python-batch-0e1ad15e) with Python and SQLite.
 - **Django** · [Run the Django 6.1.4 request demo](https://github.com/primitivesystemsdev/examples/releases/tag/django-request-434a48f0). See [when `enqueue()` blocks your view](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md) and recover an invoice match after losing the reply.
 - **FastAPI** · [See what survives a restart after HTTP 202](https://primitivesystemsdev.github.io/examples/fastapi/). [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#try-a-restart).
 - **Serverless** · Local files can disappear between calls. Use the forecast below to [test a standalone TypeScript job locally](#what-if-my-app-is-serverless). Primitive’s hosted jobs are for self-contained TypeScript calculations outside the request. Keep your web app and its data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
@@ -18,12 +18,12 @@ In each of these local examples, the caller and worker share a private SQLite qu
 
 ## Run a stock forecast after closing the terminal
 
-How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/a0c97d61d3029f345b2746c0e445b946a7c66218/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
+How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
 
 Start in an empty private folder outside your app with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in every terminal. npm downloads the CLI.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.22.0 --init --forecast &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.23.0 --init --forecast &&
 pwd -P
 ```
 
@@ -50,13 +50,13 @@ node forecast-worker/first-job/worker.mjs work-checked demo-1 < forecast-worker/
 node forecast-worker/first-job/worker.mjs result-checked demo-1 < forecast-worker/sample.json
 ```
 
-On any error, stop and check the [original worker and its input](https://github.com/primitivesystemsdev/examples/blob/a0c97d61d3029f345b2746c0e445b946a7c66218/docs/worker-after-restart.md). An older worker may need different commands.
+On any error, stop and check the [original worker and its input](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/docs/worker-after-restart.md). An older worker may need different commands.
 
 Expect `{"trials":10000,"stockouts":623,"totalShortfall":9774}`. Demand exceeded stock in 623 months.
 
 ## What if my app is serverless?
 
-After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/a0c97d61d3029f345b2746c0e445b946a7c66218/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
+After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
 
 [Hosted jobs](https://primitivesystems.dev/limits) take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
 
@@ -64,7 +64,7 @@ After `demo-1` succeeds, leave the worker and its queue in place. From the same 
 
 [Change the finish time and see when a GET returns the result](https://primitivesystemsdev.github.io/examples/accepted/). Then try the same sequence with the worker you just installed.
 
-The 0.22.0 setup above includes a [Fetch handler](https://github.com/primitivesystemsdev/examples/blob/a0c97d61d3029f345b2746c0e445b946a7c66218/examples/first-job.md#let-a-web-request-start-work). Review `forecast-worker/route-demo.mjs` and `forecast-worker/first-job/route.mjs`. From the printed path, save a second forecast once. This POST uses a synthetic account and opens no port.
+The 0.23.0 setup above includes a [Fetch handler](https://github.com/primitivesystemsdev/examples/blob/ea19487a93ff49d1274226fb2b259f86128733c7/examples/first-job.md#let-a-web-request-start-work). Review `forecast-worker/route-demo.mjs` and `forecast-worker/first-job/route.mjs`. From the printed path, save a second forecast once. This POST uses a synthetic account and opens no port.
 
 ```sh
 (cd forecast-worker && node route-demo.mjs save)
