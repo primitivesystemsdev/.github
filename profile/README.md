@@ -4,25 +4,26 @@
 
 Save a customer’s report request, return a receipt and let a separate worker finish the job after your app stops. [Run a first job locally](#run-a-stock-forecast-after-closing-the-terminal) without an account.
 
+**Using a coding agent?** [Choose a worker skill](https://primitivesystemsdev.github.io/examples/skills/) for Node.js, FastAPI or Django. Preview the guide and see where GitHub CLI will install it for your agent. You can also [download a guide for offline use](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.20.0).
+
 **Why did a 15-second report take 62 seconds?** It spent 47 seconds in the queue. [Try the six reports in your browser](https://primitivesystemsdev.github.io/examples/) and change the number of workers. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
 
-- **Node.js** · [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#start-here). [Test your own function](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#test-your-own-function-without-draining-the-queue) in VS Code or a terminal while pending jobs stay in the queue.
+- **Node.js** · [Finish a report in another terminal](https://github.com/primitivesystemsdev/examples/releases/tag/report-worker-10069f7c) with just Node. [Export a CSV](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#start-here). [Test your own function](https://github.com/primitivesystemsdev/node-background-worker/tree/64df34796669e47f283255257ab59c40606839f7#test-your-own-function-without-draining-the-queue) in VS Code or a terminal while pending jobs stay in the queue.
+- **Python** · [Approve a timesheet and finish it after a restart](https://github.com/primitivesystemsdev/examples/releases/tag/python-batch-0e1ad15e) with Python and SQLite.
 - **Django** · [Run the Django 6.1.4 request demo](https://github.com/primitivesystemsdev/examples/releases/tag/django-request-434a48f0). See [when `enqueue()` blocks your view](https://github.com/primitivesystemsdev/examples/blob/main/python/django_invoice/request.md) and recover an invoice match after losing the reply.
-- **FastAPI** · [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#try-a-restart).
+- **FastAPI** · [See what survives a restart after HTTP 202](https://primitivesystemsdev.github.io/examples/fastapi/). [Match an invoice and test a restart](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/e9dfb4a3edadc94f20eebc136c298b02ba8f0b85#try-a-restart).
 - **Serverless** · Local files can disappear between calls. Use the forecast below to [test a standalone TypeScript job locally](#what-if-my-app-is-serverless). Primitive’s hosted jobs are for self-contained TypeScript calculations outside the request. Keep your web app and its data on your own infrastructure. For live database or API calls, [choose a networked runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
 
-The Node.js, Django and FastAPI examples share a private SQLite queue between the app and worker. Use one worker per queue on the same persistent disk as the app.
-
-**Using a coding agent?** Try First Worker in [Codex](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-codex), [Copilot CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-copilot-cli) or [Claude Code](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-worker-in-claude-code). You can also preview the [Node.js](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-first-csv-export-worker), [Django](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-django-worker) or [FastAPI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-fastapi-worker) guide. You can [download one guide](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.18.0) for an offline project.
+In each of these local examples, the caller and worker share a private SQLite queue. Use one worker per queue on the same persistent disk as the app.
 
 ## Run a stock forecast after closing the terminal
 
-How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
+How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/92ab6daf7f5034563e455266a752ed91ac410d5f/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
 
-Start in an empty private folder with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in every terminal. npm downloads the CLI.
+Start in an empty private folder outside your app with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in every terminal. npm downloads the CLI.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.19.4 --init --forecast &&
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.21.0 --init --forecast &&
 pwd -P
 ```
 
@@ -38,22 +39,24 @@ Close the terminal. Open a new one at the printed path. **Lost the reply?** Chec
 node forecast-worker/first-job/worker.mjs confirm demo-1 < forecast-worker/sample.json
 ```
 
-Read the returned `status` before continuing. Even `conflict` exits 0, so don’t chain this check to the worker with `&&`.
+Keep the original file. Even one additional newline changes the input. Read the returned `status` before continuing. Even `conflict` exits 0, so don’t chain this check to the worker with `&&`.
 
 - If it’s `pending`, run both lines below if no worker is running.
 - If it’s `succeeded`, run only the last line.
 - If it’s `conflict` or anything else, stop. Check the original queue and input. Don’t submit again.
 
 ```sh
-node forecast-worker/first-job/worker.mjs work-next --id demo-1 &&
-node forecast-worker/first-job/worker.mjs result demo-1
+node forecast-worker/first-job/worker.mjs work-checked demo-1 < forecast-worker/sample.json &&
+node forecast-worker/first-job/worker.mjs result-checked demo-1 < forecast-worker/sample.json
 ```
+
+On any error, stop and check the [original worker and its input](https://github.com/primitivesystemsdev/examples/blob/92ab6daf7f5034563e455266a752ed91ac410d5f/docs/worker-after-restart.md). An older worker may need different commands.
 
 Expect `{"trials":10000,"stockouts":623,"totalShortfall":9774}`. Demand exceeded stock in 623 months.
 
 ## What if my app is serverless?
 
-After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
+After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/92ab6daf7f5034563e455266a752ed91ac410d5f/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
 
 [Hosted jobs](https://primitivesystems.dev/limits) take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
 
@@ -74,6 +77,7 @@ After `demo-1` succeeds, leave the worker and its queue in place. From the same 
 | Railway cron | [Check a daily report in Postgres](https://github.com/primitivesystemsdev/examples/blob/1ff78a498d053ac3b4f5fa9cdf152201daf901b3/docs/daily-inventory.md#run-a-scheduled-report-on-railway) before enabling scheduled runs |
 | shadcn CLI and MCP | [Install a report worker](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/examples/own-function/README.md#install-the-report-in-an-existing-app) and check a lost reply, [find both examples from your editor](https://github.com/primitivesystemsdev/examples/blob/d648acb13ce97906a2df01b56190656ad9a9d541/docs/shadcn.md) or [add a CSV recovery test](https://github.com/primitivesystemsdev/typescript-sdk#add-a-private-csv-recovery-test-to-an-existing-node-app) |
 | MCP | [Connect read-only MCP tools](https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md) · [Reconnect to a worker after a server restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks) |
+| Coding agents | Try First Worker in [Codex](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-codex), [Copilot CLI](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#try-a-first-worker-in-copilot-cli) or [Claude Code](https://github.com/primitivesystemsdev/examples/blob/main/docs/plugins.md#build-a-worker-in-claude-code) |
 | GitHub Actions | [Pass a report ID to a later job and check the result](https://github.com/primitivesystemsdev/examples/tree/main/examples/inventory-action) |
 | Express | [Stop the API, finish a CSV in a worker and download it after restart](https://github.com/primitivesystemsdev/examples/tree/main/examples/express-export) |
 | Fastify | [Upload a CSV, stop the app and read the completed comparison](https://github.com/primitivesystemsdev/examples/blob/main/examples/fastify-report/README.md#upload-a-csv-from-a-form) |
