@@ -2,17 +2,18 @@
 
 # Primitive
 
-A customer asks for a report and closes the tab. What happens if your app restarts?
+A customer starts a report and closes the tab. Save the request and its owner before returning `202`. The worker can finish after your app restarts. Check access again before showing the result.
 
 **Already have a request ID?** [Check the original request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) against its owner, input and job version. If the outcome is unknown, stop. Don’t submit again.
 
-**Haven’t submitted anything?** [Check where a slow report can run](https://primitivesystemsdev.github.io/examples/where/#report) by answering seven questions about the job. The page runs entirely in your browser, with no login or uploads.
-
-- **Use a callback** for a short task you can afford to lose. Keep quick calculations in the request.
-- **Save a job** before returning `202` if the report must survive a restart. Keep your existing queue if it works. On one machine, [a worker can share a SQLite file with your app](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function).
-- **Consider a managed worker** if your serverless app has no persistent disk. [Primitive runs TypeScript calculations](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/routes.md#try-it-in-an-existing-project) on small, non-sensitive JSON inputs. Jobs have no outbound network access.
-
 ## Add your first worker
+
+If your existing queue handles the job, keep it. For a new report, where will the app and worker run?
+
+- **One machine.** [Run your existing JavaScript or TypeScript function](https://github.com/primitivesystemsdev/examples/blob/324c55bb42baa8579e064d5abf58472a842b2b34/examples/own-function/quick-report.md#run-your-own-report-with-npm). The app and worker share one SQLite file on a private, persistent disk.
+- **Different machines.** [Try a month-end report with PostgreSQL](https://github.com/primitivesystemsdev/examples/blob/324c55bb42baa8579e064d5abf58472a842b2b34/examples/postgres-worker/README.md#run-one-report-locally). The app saves the request. A separate worker reads it and checks the orders in the same database.
+
+Quick calculations can stay in the request. [Check where a slow report can run](https://primitivesystemsdev.github.io/examples/where/#report) in your browser or [start with a sample invoice](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#start-without-a-function).
 
 [Choose a guide for your coding agent](https://primitivesystemsdev.github.io/examples/skills/) or start with [FastAPI](https://github.com/primitivesystemsdev/fastapi-background-worker/tree/53fab26b27c87a469ee08419de9882491ff1a08d#try-a-restart), [Nuxt](https://github.com/primitivesystemsdev/examples/tree/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/examples/first-worker-package/nuxt#add-the-module), [SvelteKit](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/examples/own-function/sv/README.md#start-a-fresh-app) or [Next.js and PostgreSQL](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/next.md#add-the-example).
 
@@ -20,15 +21,15 @@ A customer asks for a report and closes the tab. What happens if your app restar
 
 ### See what a retry saves
 
-With npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x, [review the example](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) and run it locally. npm downloads the package. The demo uses temporary SQLite files and leaves no project behind.
+With npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x, [review the example](https://github.com/primitivesystemsdev/examples/blob/324c55bb42baa8579e064d5abf58472a842b2b34/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) and run it locally. npm may download the package. The demo uses temporary SQLite files and leaves no project behind.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.32.0 --json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.34.0 --json
 ```
 
 The worker crashes after saving 100,000 rows. Both retries produce identical CSVs. Check `records`. Reusing the ID leaves **one** record. Changing it leaves **two**.
 
-To check where a job can run, try `npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.32.0 --where --demo` in the terminal. The synthetic example recommends `local_worker` and saves no job.
+Try `npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.34.0 --where --demo` to see why the sample recommends `local_worker`. It uses preset answers and saves no job.
 
 To see the retry on a hosted worker, [try a 200-row export on Primitive](https://primitivesystems.dev/try). Download the CSV and check the write count. The sample uses synthetic data and needs no account.
 
@@ -69,6 +70,8 @@ Already sent the invoice from the v1.5.0 terminal example? [Read the original re
 [Run the weekly stock planner](https://primitive-stockroom.vercel.app/weekly/). Its [Web Worker](https://github.com/primitivesystemsdev/nextjs-web-worker/blob/a17f33153bc2af1fb9199b21058cff94216a7529/lib/forecast.worker.ts) stops when you close the tab. To keep the result, [save that sample locally](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/README.md#finish-after-the-app-exits). For a separate [10,000-trial example](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app), keep the original request ID, job and input file. [Check the saved result](https://github.com/primitivesystemsdev/gh-first-worker/blob/dc652674bf6190f712325d67b52545b72b95eea7/README.md#try-a-finished-report-as-a-primitive-job) before choosing a host. If you have two queues, select the worker by name when staging with v1.9.0.
 
 ## What if my app is serverless?
+
+If you need a managed worker, [Primitive runs TypeScript calculations](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/routes.md#try-it-in-an-existing-project) on small, non-sensitive JSON inputs. Jobs have no outbound network access.
 
 [Try two approvals and a lost reply offline](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/routes.md#run-it-offline). Use [PostgreSQL](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/postgres.md) to keep the approved input and receipt in your app. [Review the runtime limits](https://primitivesystems.dev/limits), [compare longer jobs locally](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/examples/first-worker-package/README.md#stage-a-job-that-takes-over-30-seconds) and get approval before spending credit. The [hosted export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity. For a job that needs live network access, [choose another runtime](https://github.com/primitivesystemsdev/examples/blob/main/docs/compare.md).
 
