@@ -2,13 +2,21 @@
 
 # Primitive
 
-**Can a background job finish after your app exits?**
+Primitive runs TypeScript jobs after a serverless request ends. Give it a calculation that can run without network access and a small, non-sensitive JSON input.
 
-Try it with three invoice amounts. The app saves the request and exits before reading the reply. A worker picks up the job. When you come back, you can check the total without submitting it again.
+**Does your first worker need to keep running after the tab closes?**
 
-The demo runs locally with SQLite. If your app has no persistent disk, [Primitive can run your TypeScript calculation](#what-if-my-app-is-serverless) for up to an hour per attempt. It takes non-sensitive JSON and runs without network access. Python and SQLite stay on your machine.
+[Try the weekly stock planner](https://primitive-stockroom.vercel.app/weekly/). Select **Run 5,000 trials**. In the sample, 199 units cover at least 90% of the simulated four-week totals. With 180 units on hand, that leaves a gap of 19.
 
-For the local demo, use GitHub CLI on macOS or Linux and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Check `gh extension list` first. If `primitivesystemsdev/gh-first-worker` is missing, [review v1.7.0](https://github.com/primitivesystemsdev/gh-first-worker/releases/tag/v1.7.0) and install it.
+- **While the tab is open**, a [Web Worker](https://github.com/primitivesystemsdev/nextjs-web-worker/blob/a17f33153bc2af1fb9199b21058cff94216a7529/lib/forecast.worker.ts) runs the forecast on your device. Closing the tab stops it.
+- **On one machine**, [save the same sample in SQLite](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/README.md#finish-after-the-app-exits). A separate process can finish it after the app exits. Both need access to the same persistent disk.
+- **In a serverless app**, [save the request in PostgreSQL with Next.js](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/next.md#add-the-example). The owner can review the price, approve one Primitive run and [check the saved result](#what-if-my-app-is-serverless) from another device.
+
+## Try a local worker with an invoice
+
+The app saves three amounts and exits before reading the reply. A worker totals them. Check the result without submitting again.
+
+Use GitHub CLI on macOS or Linux and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Check `gh extension list` first. If `primitivesystemsdev/gh-first-worker` is missing, [review v1.7.0](https://github.com/primitivesystemsdev/gh-first-worker/releases/tag/v1.7.0) and install it.
 
 ```sh
 gh extension install primitivesystemsdev/gh-first-worker --pin v1.7.0
@@ -26,8 +34,8 @@ Want the worker ready before the request arrives? With v1.7.0 (`c5898314`), run 
 
 ## Add your first worker
 
-- **Serverless TypeScript** · [Add an approval POST and a status GET](https://github.com/primitivesystemsdev/typescript-sdk/blob/0862ccad66b1b303b3fb118b5ba05941f1ab2e0c/examples/forecast/routes.md#try-it-in-an-existing-project) with a coding agent or shadcn. Close the tab, then check the same request on another device.
-- **Coding agent** · Use `gh skill` to [preview the TypeScript worker guide](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-a-report-with-a-coding-agent). Or [choose a guide for Node.js, FastAPI, Django, Pydantic AI or Next.js](https://primitivesystemsdev.github.io/examples/skills/). You can also [download the 1.29.0 guides](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.29.0). Next.js has a separate download. [Recover an approved tool call](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/ai-sdk-worker/README.md#what-if-the-app-stops-after-approval) after the app closes.
+- **Serverless TypeScript** · [Try the two routes](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/routes.md#try-it-in-an-existing-project) with a coding agent or shadcn. Test a double click and a lost reply locally.
+- **Coding agent** · [Try one invoice before installing the TypeScript worker guide](https://github.com/primitivesystemsdev/gh-first-worker/blob/58136c3a8e1d1137f574e131f9ab0f7aabcef3a2/README.md#try-a-report-with-a-coding-agent). Or [choose a guide for Node.js, FastAPI, Django, Pydantic AI or Next.js](https://primitivesystemsdev.github.io/examples/skills/). You can also [download the 1.31.0 guides](https://github.com/primitivesystemsdev/examples/releases/tag/skills-v1.31.0). Next.js has a separate download. [Recover an approved tool call](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/ai-sdk-worker/README.md#what-if-the-app-stops-after-approval) after the app closes.
 - **Your TypeScript function** · [Try trusted code before setup](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-your-function-before-setup) with `gh first-worker try` in v1.5.0 through v1.7.0. Use synthetic input. The function runs with your permissions. Then [move it out of the request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#move-a-typescript-function-out-of-the-request) on one machine.
 - **VS Code** · Run `gh first-worker invoice --vscode` in an empty folder. [Save a job](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#try-a-worker-in-vs-code), close the editor and check the same invoice later. No npm required.
 - **Queue time** · A 15-second report takes 62 seconds if it waits 47 in the queue. [Change the worker count in your browser](https://primitivesystemsdev.github.io/examples/) or [replay your timings](https://github.com/primitivesystemsdev/gh-first-worker/blob/c5898314fbe5a21f2b78366edaea517e7485e34d/README.md#will-one-worker-be-enough) with GitHub CLI. Then [check the estimate against a real run](https://github.com/primitivesystemsdev/examples/blob/f415f17306d16ba444454a58d2aa19ae55582b37/worker-pilot/measure-exports.md).
@@ -45,7 +53,7 @@ For local workers, keep each private SQLite queue on your app's persistent disk 
 
 ## Run a stock forecast after closing the terminal
 
-How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) simulates 10,000 months locally with synthetic data. No clone, account or API key needed.
+How often will demand exceed 350 units in a month? This [TypeScript example](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) uses a different sample to simulate 10,000 months locally. No clone, account or API key needed.
 
 Start in an empty private folder outside your app with Bash or Zsh and npm 11. Use Node 24.24+ on 24.x or 26.15.1+ on 26.x in every terminal. npm downloads the CLI.
 
@@ -83,15 +91,15 @@ Expect `{"trials":10000,"stockouts":623,"totalShortfall":9774}`. Demand exceeded
 
 ## What if my app is serverless?
 
-If your app has temporary disk, skip the local queue. [Try the two routes offline](https://github.com/primitivesystemsdev/typescript-sdk/blob/0862ccad66b1b303b3fb118b5ba05941f1ab2e0c/examples/forecast/routes.md#run-it-offline) with `sh examples/check-routes.sh` from the SDK checkout on macOS or Linux with Node 24.24+ on 24.x. Two approvals arrive together. One simulated job starts. A lost reply leaves the request unresolved.
+If your app has temporary disk, skip the local queue. [Try the two routes offline](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/routes.md#run-it-offline) with `sh examples/check-routes.sh` from the SDK checkout on macOS or Linux with Node 24.24+ on 24.x. Two approvals arrive together. One simulated job starts. A lost reply leaves the request unresolved.
 
-[Use your PostgreSQL pool](https://github.com/primitivesystemsdev/typescript-sdk/blob/0862ccad66b1b303b3fb118b5ba05941f1ab2e0c/examples/forecast/postgres.md) to keep the approved input and run ID in your app. The calculation runs without database access. If you use shadcn, `forecast-postgres` includes both routes and the store. Review the SQL before applying it.
+[Use your PostgreSQL pool](https://github.com/primitivesystemsdev/typescript-sdk/blob/7e56a8b20ae819c300c5425b9a6d51eed4f985be/examples/forecast/postgres.md) to keep the approved input and run ID in your app. The calculation runs without database access. If you use shadcn, `forecast-postgres` includes both routes and the store. Review the SQL before applying it.
 
 Does your own function take more than 30 seconds? [Compare it offline with a longer timeout](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/examples/first-worker-package/README.md#stage-a-job-that-takes-over-30-seconds). Check the estimated credit for one attempt before you deploy.
 
 After `demo-1` succeeds, leave the worker and its queue in place. From the same folder, [stage the finished forecast and compare it locally](https://github.com/primitivesystemsdev/examples/blob/f04a020fe17afd2e8c4468ddc2bcfb1386189059/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app). Start at `--stage-job` and review the three files before running `--compare-job`. Look for `"matchesSavedResult":true`. This check uploads nothing.
 
-[Hosted jobs](https://primitivesystems.dev/limits) take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
+[Hosted TypeScript jobs](https://primitivesystems.dev/limits) run for up to an hour per attempt, take up to 256 KiB of non-sensitive JSON including the `input` wrapper and have no outbound network access. Python and SQLite stay on your machine. Check costs and get approval before deploying or running a job. The separate [free export](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#try-the-export-without-cloning-the-repo) uses real shared capacity.
 
 ## Connect your app
 
