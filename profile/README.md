@@ -2,16 +2,16 @@
 
 # Primitive
 
-A customer clicks **Export** and closes the tab. Your worker saves the CSV, then crashes. Will a retry save it twice?
+A customer clicks **Export** and closes the tab. Your report takes 90 seconds. The request times out in 10. A worker can finish the report while the customer is away.
 
 **Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). Don’t resubmit to check.
 
 ## Add your first worker
 
-Your export takes 90 seconds. The request times out in 10. Compare these setups in your browser without starting a job.
+[Choose where the report runs](https://primitivesystemsdev.github.io/examples/where/#report). If you’re working with a coding agent, open **Take these answers to a coding agent** and review the prompt before sharing it.
 
-- **[One machine with a private, persistent disk](https://primitivesystemsdev.github.io/examples/where/#report).** Follow **Test SQLite pickup** to check that a new process finishes the saved request. [Use SQLite for your function](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-function-from-your-app).
-- **[Live orders on separate machines](https://primitivesystemsdev.github.io/examples/where/#orders).** Open **Try a worker with PostgreSQL** for offline route tests, or pick one guide for a [Next.js App Router handler](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start server route](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js worker](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#start-a-postgresql-worker).
+- **One machine with a private, persistent disk.** Open **Try it with your own TypeScript function** in the chooser or [follow the SQLite steps here](https://github.com/primitivesystemsdev/examples/blob/3931ff4d94c2ee129b1ae4f787591ae29d3a7803/examples/first-worker-package/README.md#run-a-function-from-your-app). Save one request, close the terminal and check the same ID before starting the worker.
+- **[Live orders on separate machines](https://primitivesystemsdev.github.io/examples/where/#orders).** Use PostgreSQL with [Next.js](https://github.com/primitivesystemsdev/examples/blob/3931ff4d94c2ee129b1ae4f787591ae29d3a7803/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/3931ff4d94c2ee129b1ae4f787591ae29d3a7803/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/3931ff4d94c2ee129b1ae4f787591ae29d3a7803/examples/first-worker-package/README.md#start-a-postgresql-worker).
 - **Fixed input, no worker host.** [Rehearse a lost Next.js Server Action reply](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/next-hosted-report/README.md#rehearse-a-lost-reply). For a paid run, keep the receipt in PostgreSQL.
 
 ## See what a retry saves
@@ -39,7 +39,7 @@ Both checks simulate service replies. No database or npm install needed.
 
 </details>
 
-Keep your queue if it meets the deadline. [Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run) or [give your coding agent a guide](https://primitivesystemsdev.github.io/examples/skills/) and a test it can run.
+Keep your queue if it meets the deadline. [Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run). For a Node.js report, preview the project skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Give the agent a test it can run.
 
 > Use synthetic data locally. Save the request and owner before returning `202`. Lose the reply and restart the app. Check the same ID. Show that the owner sees one result and another customer can’t read it.
 
