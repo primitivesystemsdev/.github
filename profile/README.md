@@ -8,8 +8,10 @@ A customer clicks **Export** and closes the tab. Your worker saves the CSV, then
 
 ## Add your first worker
 
-- **Live data in PostgreSQL.** Add a [Next.js App Router handler](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start server route](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js worker](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#start-a-postgresql-worker).
-- **Local retry.** Run the demo below. [Use SQLite for your function](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-function-from-your-app) on one machine with a private, persistent disk.
+Your export takes 90 seconds. The request times out in 10. Compare these setups in your browser without starting a job.
+
+- **[One machine with a private, persistent disk](https://primitivesystemsdev.github.io/examples/where/#report).** Follow **Test SQLite pickup** to check that a new process finishes the saved request. [Use SQLite for your function](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-function-from-your-app).
+- **[Live orders on separate machines](https://primitivesystemsdev.github.io/examples/where/#orders).** Open **Try a worker with PostgreSQL** for offline route tests, or pick one guide for a [Next.js App Router handler](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start server route](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js worker](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#start-a-postgresql-worker).
 - **Fixed input, no worker host.** [Rehearse a lost Next.js Server Action reply](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/next-hosted-report/README.md#rehearse-a-lost-reply). For a paid run, keep the receipt in PostgreSQL.
 
 ## See what a retry saves
@@ -70,7 +72,7 @@ For a new [PostgreSQL worker](https://github.com/primitivesystemsdev/gh-first-wo
 
 Review the inactive templates before copying them. Test the handler with simulated storage using `node --test postgres-worker/server/route.test.mjs`.
 
-[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.2](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.2) before installing files. [Choose a worker in OpenCode](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/check-job-input.md#choose-a-worker-in-opencode) or [check the same seven answers in your browser](https://primitivesystemsdev.github.io/examples/where/#report).
+[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.2](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.2) before installing files. [Choose a worker in OpenCode](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/check-job-input.md#choose-a-worker-in-opencode).
 
 </details>
 
