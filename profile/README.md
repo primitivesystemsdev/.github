@@ -4,39 +4,52 @@
 
 A customer clicks **Export** and closes the tab. Your worker saves the CSV, then crashes. Will a retry save it twice?
 
-**Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. If the outcome is unknown, don’t submit again.
-
-## See what a retry saves
-
-Run [the local demo](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. No account needed.
-
-```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.38.0
-```
-
-Both retries produce the same 100,000-row CSV. **Reusing the ID leaves one saved record. Changing it leaves two.** The demo removes its temporary SQLite files.
+**Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). Don’t resubmit to check.
 
 ## Add your first worker
 
-Save the request and its owner before returning `202`. Check access again before showing the result. If your queue already meets the deadline, keep it.
+- **Live data in PostgreSQL.** Add a [Next.js App Router handler](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start server route](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js worker](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#start-a-postgresql-worker).
+- **Local retry.** Run the demo below. [Use SQLite for your function](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#run-a-function-from-your-app) on one machine with a private, persistent disk.
+- **Fixed input, no worker host.** [Rehearse a lost Next.js Server Action reply](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/next-hosted-report/README.md#rehearse-a-lost-reply). For a paid run, keep the receipt in PostgreSQL.
 
-- **One machine with persistent private storage.** [Run your JavaScript or TypeScript function with SQLite](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/first-worker-package/README.md#run-a-function-from-your-app).
-- **The worker reads live orders.** [Run a month-end report with PostgreSQL](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/first-worker-package/README.md#start-a-postgresql-worker).
-- **Next.js with no worker host.** [Rehearse a lost Server Action reply](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/next-hosted-report/README.md#rehearse-a-lost-reply) locally. For a paid run, the app keeps a receipt in PostgreSQL and Primitive runs your TypeScript on a small, non-sensitive snapshot without network access.
+## See what a retry saves
 
-[Find your framework](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/README.md#which-example-should-i-run) or [give your coding agent a guide](https://primitivesystemsdev.github.io/examples/skills/) and a test it can run.
+[Run locally](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. No sign-in.
 
-> Use synthetic data. Lose the first reply, restart the app and check the same request. Show me one saved result and what a different customer can see. Keep the test local.
+```sh
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.41.0
+```
 
-Have a calculation already? [Compare the saved answer locally](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) before approving any upload or spend. To try a hosted worker without your code, [run the 200-row sample](https://primitivesystems.dev/try) with no account.
+The worker crashes after saving a 100,000-row CSV. **Reusing the ID leaves one record. Changing it leaves two.** The demo removes its temporary SQLite files.
+
+<details>
+<summary>Try both Next.js paths offline without signing in</summary>
+
+Verify the [Next.js ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-offline-c1dea2ef) against its published SHA-256 and extract it outside your app. Keep the included `node_modules/`. In `next-offline/`, use Bash or Zsh on macOS or Linux with Node 24.24+ on 24.x.
+
+```sh
+unset NEXT_REPORT_TEST_SOCKET
+node --test examples/next-postgres/client.test.mjs
+node --test examples/next-hosted-report/report.test.mjs
+```
+
+Both checks simulate service replies. No database or npm install needed.
+
+</details>
+
+Keep your queue if it meets the deadline. [Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run) or [give your coding agent a guide](https://primitivesystemsdev.github.io/examples/skills/) and a test it can run.
+
+> Use synthetic data locally. Save the request and owner before returning `202`. Lose the reply and restart the app. Check the same ID. Show that the owner sees one result and another customer can’t read it.
+
+For hosted TypeScript, use a small, non-sensitive snapshot that needs no network access. [Compare the saved answer locally](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) before approving any upload or spend. Or [run the 200-row sample](https://primitivesystems.dev/try) with no account.
 
 <details>
 <summary>Recover an existing request</summary>
 
 Keep the original folder, queue and input. A fresh setup can have the same IDs.
 
-- [Confirm an invoice POST](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/docs/first-worker.md#recover-a-lost-http-reply), [recover an older CSV](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/docs/first-worker.md#save-a-csv-from-an-older-starter) or [check a saved forecast](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/docs/worker-after-restart.md).
-- [Check the hosted CSV in the same tab](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). For your own TypeScript job, [read the original trial records](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/examples/bring-a-job/TERMINAL.md#read-the-original-records) or [check a finished report](https://github.com/primitivesystemsdev/gh-first-worker/blob/b5b98da405d1f803f28e2ec41d76a1dad092b2e8/README.md#try-a-finished-report-as-a-primitive-job).
+- [Confirm an invoice POST](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/first-worker.md#recover-a-lost-http-reply), [recover an older CSV](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/first-worker.md#save-a-csv-from-an-older-starter) or [check a saved forecast](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/docs/worker-after-restart.md).
+- [Check the hosted CSV in the same tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). For your own TypeScript job, [read the original trial records](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/bring-a-job/TERMINAL.md#read-the-original-records) or [check a finished report](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#try-a-finished-report-as-a-primitive-job).
 - [Read the original FastAPI v1.5.0 receipt](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/3789c8b9b9c66c3bdfd0923bd7bbc9ff6f4e3f0d/README.md#read-the-sample-receipt) without starting a worker.
 - [Recover an MCP task](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks), [a tool approval](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/ai-sdk-worker/README.md#what-if-the-app-stops-after-approval), [a chat](https://github.com/primitivesystemsdev/examples/releases/tag/pydantic-chat-3120bf31) or [an Epic Stack restock request](https://github.com/primitivesystemsdev/epic-stack-with-primitive#check-recovery-without-installing-packages).
 - For a local CSV, use [the Agent Skill Exchange recovery guide](https://github.com/agentskillexchange/skills/blob/8a69d804cb278561c5909ecd5784e16d0e17712c/skills/recover-a-node-csv-export-after-a-lost-reply/SKILL.md).
@@ -46,11 +59,18 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs.
 <details>
 <summary>Try a worker with GitHub CLI, shadcn or OpenCode</summary>
 
-For machine-readable counts, append `--json` to the npm command above.
+For machine-readable retry counts, append `--json` to the npm command above.
 
-On macOS or Linux, [install gh-first-worker v1.12.2](https://github.com/primitivesystemsdev/gh-first-worker/blob/b5b98da405d1f803f28e2ec41d76a1dad092b2e8/README.md#install). Use a temporary directory outside your project. Run `gh first-worker demo`. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/b5b98da405d1f803f28e2ec41d76a1dad092b2e8/README.md#run-the-waiting-worker-yourself).
+For a new install on macOS or Linux, [use gh-first-worker v1.14.0](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#install). Use a temporary directory outside your project. Run `gh first-worker demo`. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#run-the-waiting-worker-yourself).
 
-[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.1](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.1) before installing files. [Choose a worker in OpenCode](https://github.com/primitivesystemsdev/examples/blob/631ad6b1c8fc0bcd62bfe5b80c6318453469f30d/docs/check-job-input.md#choose-a-worker-in-opencode) or [check the same seven answers in your browser](https://primitivesystemsdev.github.io/examples/where/#report).
+For a new [PostgreSQL worker](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#nextjs-or-tanstack-start), run one command from your app root. Reserve `/reports` and stop if `postgres-worker/` exists.
+
+- Next.js 16 with a root `app/` directory — `gh first-worker postgres --nextjs`
+- TanStack Start with React and `src/routes/` — `gh first-worker postgres --tanstack`
+
+Review the inactive templates before copying them. Test the handler with simulated storage using `node --test postgres-worker/server/route.test.mjs`.
+
+[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.2](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.2) before installing files. [Choose a worker in OpenCode](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/check-job-input.md#choose-a-worker-in-opencode) or [check the same seven answers in your browser](https://primitivesystemsdev.github.io/examples/where/#report).
 
 </details>
 
@@ -66,7 +86,7 @@ On macOS or Linux, [install gh-first-worker v1.12.2](https://github.com/primitiv
 <details>
 <summary>Check a stalled, repeated or missing job</summary>
 
-[Check BullMQ lock renewals](https://github.com/primitivesystemsdev/worker-delay#which-bullmq-error-did-you-see), [count committed writes](https://github.com/primitivesystemsdev/examples/blob/main/docs/retry-report.md), [verify the reporting date](https://github.com/primitivesystemsdev/examples/blob/main/docs/daily-inventory.md#why-did-cron-succeed-when-todays-report-is-missing) or [find missing runs in Nushell](https://github.com/nushell/nu_scripts/tree/bcc1b2328fb1fa20340951701c1fe9cf3f9e1c24/modules/primitive). [Replay your timings](https://github.com/primitivesystemsdev/gh-first-worker/blob/b5b98da405d1f803f28e2ec41d76a1dad092b2e8/README.md#will-one-worker-be-enough) before adding workers.
+[Check BullMQ lock renewals](https://github.com/primitivesystemsdev/worker-delay#which-bullmq-error-did-you-see), [count committed writes](https://github.com/primitivesystemsdev/examples/blob/main/docs/retry-report.md), [verify the reporting date](https://github.com/primitivesystemsdev/examples/blob/main/docs/daily-inventory.md#why-did-cron-succeed-when-todays-report-is-missing) or [find missing runs in Nushell](https://github.com/nushell/nu_scripts/tree/bcc1b2328fb1fa20340951701c1fe9cf3f9e1c24/modules/primitive). [Replay your timings](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#will-one-worker-be-enough) before adding workers.
 
 </details>
 
