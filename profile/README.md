@@ -4,22 +4,22 @@
 
 A customer clicks **Export** and closes the tab. Your report takes 90 seconds. The request times out in 10. A worker can finish the report while the customer is away.
 
-**Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). Don’t resubmit to check.
+**Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). Don’t resubmit to check. If a PostgreSQL report deploy stopped halfway through, [check the stopped worker](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/postgres-report/README.md#check-a-worker-after-an-interrupted-deploy) before restarting it.
 
 ## Add your first worker
 
 [Choose where the report runs](https://primitivesystemsdev.github.io/examples/where/#report). If you’re working with a coding agent, open **Take these answers to a coding agent** and review the prompt before sharing it.
 
-- **One machine with a private, persistent disk.** Open **Try it with your own TypeScript function** in the chooser or [follow the SQLite steps here](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#run-a-function-from-your-app). Save one request, close the terminal and check the same ID before starting the worker.
-- **Live PostgreSQL rows.** Your [app and worker](https://primitivesystemsdev.github.io/examples/where/#orders) need the same primary. [Bring your own query](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#bring-your-own-postgresql-query). It reads at pickup. Keep the whole report well under five minutes. Try [overdue bills with Docker Compose](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). For monthly orders, choose [Next.js](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#start-a-postgresql-worker).
+- **One machine with a private, persistent disk.** Open **Try it with your own TypeScript function** in the chooser or [follow the SQLite steps here](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-function-from-your-app). Save one request, close the terminal and check the same ID before starting the worker.
+- **Live PostgreSQL rows.** Your [app and worker](https://primitivesystemsdev.github.io/examples/where/#orders) need the same primary. [Bring your own query](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#bring-your-own-postgresql-query). It reads at pickup. Keep the whole report well under five minutes. Try [overdue bills with Docker Compose](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). For monthly orders, choose [Next.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#start-a-postgresql-worker).
 - **A small, fixed snapshot without a worker to manage.** Run TypeScript with non-sensitive JSON on Primitive. It has no outbound network access and can’t query your database. [Rehearse a lost Next.js reply](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba) before you sign in. For a paid run, keep the receipt in PostgreSQL.
 
 ## See what a retry saves
 
-[Run locally](https://github.com/primitivesystemsdev/examples/blob/87eb60ac64c47c136470b936711100a8bfb60eb0/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. No sign-in.
+[Run locally](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. No sign-in.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.55.0
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.57.0
 ```
 
 The worker crashes after saving a 100,000-row CSV. **Reusing the ID leaves one record. Changing it leaves two.** The demo removes its temporary SQLite files.
@@ -72,11 +72,11 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs.
 
 For machine-readable retry counts, append `--json` to the npm command above.
 
-For a new install on macOS or Linux, [use gh-first-worker v1.25.0](https://github.com/primitivesystemsdev/gh-first-worker/blob/9a0d55096da46e4b4c30893afaaeb8a9f6a86ab2/README.md#install). Use a temporary directory outside your project. Run `gh first-worker demo`. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/9a0d55096da46e4b4c30893afaaeb8a9f6a86ab2/README.md#run-the-waiting-worker-yourself).
+For a new install on macOS or Linux, [use gh-first-worker v1.25.1](https://github.com/primitivesystemsdev/gh-first-worker/blob/3189f5f52f0b5392d6da44068472406f1db1935a/README.md#install). Use a temporary directory outside your project. Run `gh first-worker demo`. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/3189f5f52f0b5392d6da44068472406f1db1935a/README.md#run-the-waiting-worker-yourself).
 
-For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/9a0d55096da46e4b4c30893afaaeb8a9f6a86ab2/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
+For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/3189f5f52f0b5392d6da44068472406f1db1935a/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
 
-For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/9a0d55096da46e4b4c30893afaaeb8a9f6a86ab2/README.md#nextjs-or-tanstack-start), run one command from your app root. Reserve `/reports` and stop if `postgres-worker/` exists.
+For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/3189f5f52f0b5392d6da44068472406f1db1935a/README.md#nextjs-or-tanstack-start), run one command from your app root. Reserve `/reports` and stop if `postgres-worker/` exists.
 
 - Next.js 16 with a root `app/` directory — `gh first-worker postgres --nextjs`
 - TanStack Start with React and `src/routes/` — `gh first-worker postgres --tanstack`
