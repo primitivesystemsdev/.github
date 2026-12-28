@@ -8,19 +8,23 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 ## Add your first worker
 
-**React with Vite and no API yet?** [Finish a CSV export after closing the tab](https://github.com/primitivesystemsdev/examples/blob/076cbea2f85ff01a7fb386c0a19d0423aeaf9522/examples/vite-export/README.md). The Node preview and worker share a private disk. Lost the reply? Return to the original parent folder containing `first-export/` and choose **Check November** in the preview.
+**Python 3.11+ with SQLite.** [Verify and unpack the ZIP](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/README.md#run-a-batch-without-http) on a private, persistent disk. [Total two shifts with a local helper](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/README.md#try-a-package-from-your-source-tree). Review the files, approve once and close the terminal. Return to the same folder to finish the batch. Expect 150 minutes.
 
-**Already have a function?** From your app root, point the command at a pure TypeScript export and a small synthetic `sample.json`. For an example, [total 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. The full run returns 97,059 cents.
+Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original batch folder. [Check the saved revision](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/BATCH.md#if-a-reply-is-lost-or-a-command-fails) instead of approving again.
 
-Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
+**TypeScript.** In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.60.0 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.61.3 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
-Look for `"mode":"review"`. The check validates the path and JSON without running app code. The digest covers only the entry file. Read the function and its imports. [Run one temporary job](https://github.com/primitivesystemsdev/examples/blob/d0569811d1d0ebe7535470f7e488ed60d91084c3/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. No receipt is saved.
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
 
-**[No persistent disk?](https://primitivesystemsdev.github.io/examples/where/#stateless)** Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. With approval, [try a hosted 200-row CSV](https://primitivesystems.dev/try) without an account. Look for one confirmed write on the same run ID after the retry.
+[Try 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. Expect 97,059 cents.
+
+**React with Vite and no API yet?** [Finish a CSV export after closing the tab](https://github.com/primitivesystemsdev/examples/blob/076cbea2f85ff01a7fb386c0a19d0423aeaf9522/examples/vite-export/README.md). The Node preview and worker share a private disk. Lost the reply? Return to the original parent folder containing `first-export/` and choose **Check November** in the preview.
+
+**[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. With approval, [try a hosted 200-row CSV](https://primitivesystems.dev/try) without an account. Look for one confirmed write on the same run ID after the retry.
 
 <details>
 <summary>Where should the job run?</summary>
