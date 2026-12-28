@@ -4,11 +4,13 @@
 
 A 90-second sales report won’t fit a 10-second request. Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already sent a request?** Keep the original folder and queue. [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
+**Already sent a request?** Keep the original folder and queue. [Check a function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) with its original ID, owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
 
 ## Add your first worker
 
-From your app root, point the command at a pure TypeScript export and a small synthetic `sample.json`. For an example, [total 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. The full run returns 97,059 cents.
+**React with Vite and no API yet?** [Finish a CSV export after closing the tab](https://github.com/primitivesystemsdev/examples/blob/076cbea2f85ff01a7fb386c0a19d0423aeaf9522/examples/vite-export/README.md). The Node preview and worker share a private disk. Lost the reply? Return to the original parent folder containing `first-export/` and choose **Check November** in the preview.
+
+**Already have a function?** From your app root, point the command at a pure TypeScript export and a small synthetic `sample.json`. For an example, [total 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. The full run returns 97,059 cents.
 
 Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
@@ -65,7 +67,7 @@ A new page checks the original ID after a simulated lost reply.
 
 </details>
 
-[Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run) or preview the CSV skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Review the prompt before sharing.
+[Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools) or preview the CSV skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Review the prompt before sharing.
 
 <details>
 <summary>Recover an existing request</summary>
