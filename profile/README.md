@@ -26,7 +26,9 @@ Look for `"mode":"review"`. No app code runs. The digest covers only the entry f
 
 [Try 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. Expect 97,059 cents.
 
-**React with Vite and no API yet?** [Finish a CSV export after closing the tab](https://github.com/primitivesystemsdev/examples/blob/076cbea2f85ff01a7fb386c0a19d0423aeaf9522/examples/vite-export/README.md). The Node preview and worker share a private disk. Lost the reply? Return to the original parent folder containing `first-export/` and choose **Check November** in the preview.
+**React with Vite?** [Try a CSV export](https://github.com/primitivesystemsdev/vite-react-csv-worker) with `node check.mjs` before installing anything. It discards the reply, reopens the request and verifies 100,000 rows in a temporary folder. [Add it to an existing app](https://github.com/primitivesystemsdev/examples/blob/4555d745f8ab9403411e9f73d7c814dbddc21e0a/examples/vite-export/README.md#start-fresh) with a Node API and worker on one persistent disk. A static Vite build serves only the frontend.
+
+Already tried to save November? Keep `first-export/` intact. Reopen the preview from the original parent folder and choose **Check November**. Don’t save again.
 
 **[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. With approval, [try a hosted 200-row CSV](https://primitivesystems.dev/try) without an account. Look for one confirmed write on the same run ID after the retry.
 
