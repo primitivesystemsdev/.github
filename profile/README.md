@@ -2,57 +2,70 @@
 
 # Primitive
 
-A customer clicks **Export** and closes the tab. Your report takes 90 seconds. The request times out in 10. Where should the worker run?
+A 90-second sales report won’t fit a 10-second request. Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already sent a request?** [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t resubmit to check.
+**Already sent a request?** Keep the original folder and queue. [Check the original ID](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
 
 ## Add your first worker
 
-**[No persistent disk on the app host?](https://primitivesystemsdev.github.io/examples/where/#stateless)** Compare a hosted job with a worker that polls your database. With approval, [try a 200-row CSV on Primitive](https://primitivesystems.dev/try) without an account. Look for one confirmed write on your run ID after the retry.
+From your app root, point the command at a pure TypeScript export and a small synthetic `sample.json`. For an example, [total 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. The full run returns 97,059 cents.
 
-- **Can you read the data up front?** [Check a stock forecast with GitHub CLI](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#check-a-stock-forecast). Use a private folder on your computer’s persistent disk. Compare answers without uploading anything.
-- **One machine with private, persistent storage.** [Try your TypeScript function](https://primitivesystemsdev.github.io/examples/where/#report) or [follow the SQLite steps](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-function-from-your-app). Save one request, close the terminal and check the same ID before pickup.
-- **Live rows at pickup.** Your [app and worker](https://primitivesystemsdev.github.io/examples/where/#orders) need the same PostgreSQL primary. [Bring your own query](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#bring-your-own-postgresql-query) or try [overdue bills with Docker Compose](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). Keep the report well under five minutes. For monthly orders, choose [Next.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#start-a-postgresql-worker).
+Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
+
+```sh
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.60.0 --try-function './src/report.ts#buildReport' < sample.json
+```
+
+Look for `"mode":"review"`. The check validates the path and JSON without running app code. The digest covers only the entry file. Read the function and its imports. [Run one temporary job](https://github.com/primitivesystemsdev/examples/blob/d0569811d1d0ebe7535470f7e488ed60d91084c3/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. No receipt is saved.
+
+**[No persistent disk?](https://primitivesystemsdev.github.io/examples/where/#stateless)** Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. With approval, [try a hosted 200-row CSV](https://primitivesystems.dev/try) without an account. Look for one confirmed write on the same run ID after the retry.
+
+<details>
+<summary>Where should the job run?</summary>
+
+- [Compare a saved answer locally](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) or [check a stock forecast with GitHub CLI](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#check-a-stock-forecast) before any upload or spend. Keep paid receipts in PostgreSQL.
+- **[One machine](https://primitivesystemsdev.github.io/examples/where/#report).** [Use SQLite](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-function-from-your-app) on private persistent disk. Close the terminal and check the same ID before pickup.
+- **[Live rows](https://primitivesystemsdev.github.io/examples/where/#orders).** Share one PostgreSQL primary. [Bring a query](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#bring-your-own-postgresql-query) or [try overdue bills in Docker](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). Stay well under five minutes. Try monthly orders in [Next.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#start-a-postgresql-worker).
+
+</details>
 
 ## See what a retry saves
 
-[Run locally](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. No sign-in.
+Save the request and owner before returning `202`. Simulate a lost reply and restart. Check the same ID. Only the owner should see a result.
+
+<details>
+<summary>Try a crash or a lost Next.js reply offline</summary>
+
+[Local crash demo](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project). Add `--json` for counts.
 
 ```sh
 npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.57.0
 ```
 
-The worker crashes after saving a 100,000-row CSV. **Reusing the ID leaves one record. Changing it leaves two.** The demo removes its temporary SQLite files.
+The worker crashes after saving a 100,000-row CSV. **Same ID, one record. New ID, two.** The demo deletes its queue.
 
-<details>
-<summary>Rehearse a lost Next.js reply offline without signing in</summary>
+**Next.js.** Check the ZIP’s SHA-256 against its release. Extract outside your app. Keep `node_modules/`. Use Bash or Zsh on macOS or Linux.
 
-Choose one ZIP. Check its SHA-256 against the release. Extract it outside your app and keep the included `node_modules/`. Use Bash or Zsh on macOS or Linux.
-
-**Hosted snapshot.** Get the [rehearsal ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba). Use Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run this in `next-rehearsal/`.
+[Hosted snapshot ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba) · Run in `next-rehearsal/` with either Node version above.
 
 ```sh
 unset NEXT_REPORT_TEST_SOCKET
 node examples/next-hosted-report/report.test.mjs --rehearse
 ```
 
-The rehearsal uses SQLite and the real SDK with simulated hosted replies. It runs eight checks. Two approvals send one submission. A fresh Server Action checks the saved ID and sees `pending`, then `matched`. No account or npm install needed.
+Two approvals send one request. The SDK uses simulated replies. A fresh Server Action reads `pending`, then `matched`.
 
-**PostgreSQL.** Get the [offline ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-offline-c1dea2ef). Use Node 24.24+ on 24.x. Run this in `next-offline/`.
+[PostgreSQL ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-offline-c1dea2ef) · Run in `next-offline/` on Node 24.24+ (24.x).
 
 ```sh
 node --test examples/next-postgres/client.test.mjs
 ```
 
-The five checks simulate the queue. One drops the reply and opens a new page to read the original request. No database or npm install needed.
+A new page checks the original ID after a simulated lost reply.
 
 </details>
 
-Keep your queue if it meets the deadline. [Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run). For a Node.js report, preview the project skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Review **Take these answers to a coding agent** in the chooser before sharing the prompt.
-
-> Use synthetic data locally. Save the request and owner before returning `202`. Lose the reply and restart the app. Check the same ID. Show that the owner sees one result and another customer can’t read it.
-
-Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. [Compare the saved answer locally](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) or [rehearse a lost Next.js reply](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba) before approving any upload or spend. Keep the receipt in PostgreSQL for paid runs.
+[Find your framework](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/README.md#which-example-should-i-run) or preview the CSV skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Review the prompt before sharing.
 
 <details>
 <summary>Recover an existing request</summary>
@@ -69,8 +82,6 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs. 
 
 <details>
 <summary>Try a worker with GitHub CLI, shadcn or OpenCode</summary>
-
-For machine-readable retry counts, append `--json` to the npm command above.
 
 For a new install on macOS or Linux, [use gh-first-worker v1.25.2](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#install). Run `gh first-worker demo` in a temporary directory outside your project. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#run-the-waiting-worker-yourself).
 
