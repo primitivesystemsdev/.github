@@ -4,13 +4,17 @@
 
 A 90-second sales report won’t fit a 10-second request. Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already sent a request?** Keep the original folder and queue. [Check a function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) with its original ID, owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
+**Already sent a request?** Keep the original folder and queue. [Check a Node.js function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) with its original ID, owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
 
 ## Add your first worker
 
-**Python 3.11+ with SQLite.** [Verify and unpack the ZIP](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/README.md#run-a-batch-without-http) on a private, persistent disk. [Total two shifts with a local helper](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/README.md#try-a-package-from-your-source-tree). Review the files, approve once and close the terminal. Return to the same folder to finish the batch. Expect 150 minutes.
+**Python 3.11+ with SQLite.** Use uv and Git to [match a 125-cent payment](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md). Save `november` on private, persistent disk and close the terminal.
 
-Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original batch folder. [Check the saved revision](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/python/first_worker/BATCH.md#if-a-reply-is-lost-or-a-command-fails) instead of approving again.
+In the original `late-reports/` folder, run `uv run python -m late_reports check november sample.json`. [Finish the report](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md#check-the-request) only if it’s pending and no worker is running. Expect `"minimumInvoices": 2`.
+
+**Your own Python code?** [Verify and unpack the ZIP](https://github.com/primitivesystemsdev/examples/blob/f11b8df7f038584145dcc21c6dcc898d51ce3b90/python/first_worker/README.md#run-a-batch-without-http). [Total two shifts with a local helper](https://github.com/primitivesystemsdev/examples/blob/f11b8df7f038584145dcc21c6dcc898d51ce3b90/python/first_worker/README.md#try-a-package-from-your-source-tree) (150 minutes) or [keep separate daily totals with Injex](https://github.com/primitivesystemsdev/examples/blob/f11b8df7f038584145dcc21c6dcc898d51ce3b90/python/first_worker/README.md#try-an-existing-function-with-its-python-packages). Review the files, approve once and finish in the same folder.
+
+Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original batch folder. [Check the saved revision](https://github.com/primitivesystemsdev/examples/blob/f11b8df7f038584145dcc21c6dcc898d51ce3b90/python/first_worker/BATCH.md#if-a-reply-is-lost-or-a-command-fails) instead of approving again.
 
 **TypeScript.** In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
