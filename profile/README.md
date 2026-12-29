@@ -10,6 +10,12 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 **See a worker crash and recover.** Open [Try](https://primitivesystems.dev/try). With approval to use one shared trial slot, [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). The worker saves the CSV, then crashes. Check that the retry leaves one confirmed write. No install or signup.
 
+**Node.js with SQLite.** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
+
+**Using Claude Code?** [First Node CSV Worker](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) uses First Worker 0.1.1 in a separate folder. Try this prompt before setup.
+
+> Which report times out and must finish after the tab closes? Does it need live rows? Can both processes share a private, persistent disk? Propose one test with synthetic data. Run nothing.
+
 **Python 3.11+ with SQLite.** Use uv and Git to [match a 125-cent payment](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md). Save `november` on private, persistent disk and close the terminal.
 
 In the original `late-reports/` folder, run `uv run python -m late_reports check november sample.json`. [Finish the report](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md#check-the-request) only if it’s pending and no worker is running. Expect `"minimumInvoices": 2`.
@@ -81,7 +87,7 @@ A new page checks the original ID after a simulated lost reply.
 
 </details>
 
-[Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools) or preview the CSV skill for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex), [Claude Code](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or [Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Review the prompt before sharing.
+[Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools) or [preview the broader Node.js guide for your coding agent](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker). The preview and Claude Code Templates both use `first-node-csv-worker`. Choose one per project.
 
 <details>
 <summary>Recover an existing request</summary>
