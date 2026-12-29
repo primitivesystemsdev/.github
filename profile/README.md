@@ -8,6 +8,14 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 ## Add your first worker
 
+**Adding a monthly sales report to Next.js?** If your orders live in PostgreSQL, check where the route fits before creating files. From your Next.js 16 TypeScript package, use Node 24.24+ on 24.x or 26.15.1+ on 26.x and npm 11. npm may download the tool.
+
+```sh
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.70.0 --plan-next-report
+```
+
+The planner checks names without running your app or opening the database. `PLAN_REPORTS` suggests `/reports`. `PLAN_API_REPORTS` keeps your reports page and suggests `/api/reports`. On `REFUSED_*`, stop. Check rewrites, middleware and existing callers before [adding the worker](https://github.com/primitivesystemsdev/examples/blob/bcd4a25ac563140248aa6ed63c8b0414208deacd/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs).
+
 **See a worker crash and recover.** Open [Try](https://primitivesystems.dev/try). With approval to use one shared trial slot, [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). The worker saves the CSV, then crashes. Check that the retry leaves one confirmed write. No install or signup.
 
 **Keep a CSV with Node.js and SQLite.** For a new export, start in an empty private folder outside your app on a persistent disk. Use macOS or Linux, Node 24.24+ on 24.x and npm 11. npm may download the CLI.
@@ -120,11 +128,13 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs. 
 <details>
 <summary>Try a worker with GitHub CLI, shadcn or OpenCode</summary>
 
-For a new install on macOS or Linux, [use gh-first-worker v1.32.1](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#install). Run `gh first-worker demo` in a temporary directory outside your project. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#run-the-waiting-worker-yourself).
+For a new install on macOS or Linux, [use gh-first-worker v1.33.0](https://github.com/primitivesystemsdev/gh-first-worker/blob/f771d98384fc251d7b18464702c3582353744a53/README.md#install). Run `gh first-worker demo` in a temporary directory outside your project. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/f771d98384fc251d7b18464702c3582353744a53/README.md#run-the-waiting-worker-yourself).
 
-For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
+For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/f771d98384fc251d7b18464702c3582353744a53/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
 
-For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#nextjs-or-tanstack-start), run one command from your app root. Stop if `postgres-worker/` exists. If a page already uses `/reports`, follow **Keep an existing reports page** to mount the new route at `/api/reports`.
+For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/f771d98384fc251d7b18464702c3582353744a53/README.md#nextjs-or-tanstack-start), skip setup if `postgres-worker/` exists or you’ve already sent a request. Keep the original route and database for saved reports.
+
+In Next.js, `gh first-worker plan-next-report` runs the same check as the npm command above. Stop if it refuses. On `PLAN_API_REPORTS`, follow **Keep an existing reports page**. For a new worker, run one setup command from your app package.
 
 - Next.js 16 with `app/` or `src/app/` — `gh first-worker postgres --nextjs`. For `src/app/`, keep the worker at the package root and use the printed import for your route. Never add a second `app/`.
 - TanStack Start with React and `src/routes/` — `gh first-worker postgres --tanstack`
