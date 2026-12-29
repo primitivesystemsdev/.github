@@ -10,7 +10,17 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 **See a worker crash and recover.** Open [Try](https://primitivesystems.dev/try). With approval to use one shared trial slot, [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). The worker saves the CSV, then crashes. Check that the retry leaves one confirmed write. No install or signup.
 
-**Node.js with SQLite.** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
+**Keep a CSV with Node.js and SQLite.** For a new export, start in an empty private folder outside your app on a persistent disk. Use macOS or Linux, Node 24.24+ on 24.x and npm 11. npm may download the CLI.
+
+```sh
+npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.68.0 -- primitive-first-worker --init
+```
+
+Follow the printed steps to request a synthetic report, close the terminal and then save 100,000 rows to `first-export/november.csv`.
+
+Already requested it? Skip setup. Run `node worker.mjs status november` inside the original `first-export/`. Stop on error or if the ID and month don’t match `november` and `2026-11`.
+
+**Just testing the GitHub checkout?** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
 **Preview the Node guide** for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Check for an existing copy first. Both can share `.agents/skills/first-node-csv-worker/`. To install offline, [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/588347fca0b261956c5527a62e6ede044da877cd/docs/offline-skills.md#choose-one-guide). Installing the guide starts no worker.
 
