@@ -39,10 +39,12 @@ Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original b
 **TypeScript.** In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.62.0 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.69.1 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
-Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+**Is the function in a Next.js route folder?** Keep the quotes and use the [literal path](https://github.com/primitivesystemsdev/examples/blob/4b6175a9889d5f2763d133d74bfabd4d3c24fe33/examples/first-worker-package/README.md#nextjs-route-folders), for example `'./app/(dashboard)/reports/[id]/report.mts#buildReport'`. Put a sample ID in the JSON. The function needs to work outside Next.js.
+
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/4b6175a9889d5f2763d133d74bfabd4d3c24fe33/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
 
 **Two customers click at once.** If both reports take 90 seconds, one worker needs 180 seconds to finish the second. [Check a 100-second deadline with two timed trials](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/examples/first-worker-package/README.md#can-two-customers-run-this-report-at-once). The trials run one after the other. Only repeat a pure calculation you trust.
 
@@ -118,13 +120,13 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs. 
 <details>
 <summary>Try a worker with GitHub CLI, shadcn or OpenCode</summary>
 
-For a new install on macOS or Linux, [use gh-first-worker v1.25.2](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#install). Run `gh first-worker demo` in a temporary directory outside your project. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#run-the-waiting-worker-yourself).
+For a new install on macOS or Linux, [use gh-first-worker v1.32.1](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#install). Run `gh first-worker demo` in a temporary directory outside your project. It recovers a 250-cent invoice total and removes the temporary queue. [Keep the files and try two terminals](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#run-the-waiting-worker-yourself).
 
-For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
+For your own SQL, [generate a worker from a single query](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#run-your-own-postgresql-query). If you already started the bills report in Next.js, reopen that statement and choose **Check overdue bills**.
 
-For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#nextjs-or-tanstack-start), run one command from your app root. Stop if `postgres-worker/` exists. If `/reports` is taken, see **Keep an existing reports page** before copying files.
+For the [monthly orders example](https://github.com/primitivesystemsdev/gh-first-worker/blob/3469bc2f694eb54bdd15984ac04214f5e347ebb4/README.md#nextjs-or-tanstack-start), run one command from your app root. Stop if `postgres-worker/` exists. If a page already uses `/reports`, follow **Keep an existing reports page** to mount the new route at `/api/reports`.
 
-- Next.js 16 with a root `app/` directory — `gh first-worker postgres --nextjs`
+- Next.js 16 with `app/` or `src/app/` — `gh first-worker postgres --nextjs`. For `src/app/`, keep the worker at the package root and use the printed import for your route. Never add a second `app/`.
 - TanStack Start with React and `src/routes/` — `gh first-worker postgres --tanstack`
 
 Review the inactive templates before copying them. Test the handler with simulated storage using `node --test postgres-worker/server/route.test.mjs`.
