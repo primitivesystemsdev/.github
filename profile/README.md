@@ -8,6 +8,8 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 ## Add your first worker
 
+**See a worker crash and recover.** Open [Try](https://primitivesystems.dev/try). With approval to use one shared trial slot, [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). The worker saves the CSV, then crashes. Check that the retry leaves one confirmed write. No install or signup.
+
 **Python 3.11+ with SQLite.** Use uv and Git to [match a 125-cent payment](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md). Save `november` on private, persistent disk and close the terminal.
 
 In the original `late-reports/` folder, run `uv run python -m late_reports check november sample.json`. [Finish the report](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md#check-the-request) only if it’s pending and no worker is running. Expect `"minimumInvoices": 2`.
@@ -19,10 +21,12 @@ Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original b
 **TypeScript.** In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.61.3 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.62.0 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
-Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+
+**Two customers click at once.** If both reports take 90 seconds, one worker needs 180 seconds to finish the second. [Check a 100-second deadline with two timed trials](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/examples/first-worker-package/README.md#can-two-customers-run-this-report-at-once). The trials run one after the other. Only repeat a pure calculation you trust.
 
 [Try 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. Expect 97,059 cents.
 
@@ -30,7 +34,7 @@ Look for `"mode":"review"`. No app code runs. The digest covers only the entry f
 
 Already tried to save November? Keep `first-export/` intact. Reopen the preview from the original parent folder and choose **Check November**. Don’t save again.
 
-**[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access. With approval, [try a hosted 200-row CSV](https://primitivesystems.dev/try) without an account. Look for one confirmed write on the same run ID after the retry.
+**[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access.
 
 <details>
 <summary>Where should the job run?</summary>
