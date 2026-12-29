@@ -12,9 +12,11 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 **Node.js with SQLite.** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
-**Using Claude Code?** [First Node CSV Worker](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) uses First Worker 0.1.1 in a separate folder. Try this prompt before setup.
+**Codex or GitHub Copilot?** [Preview the Node guide](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker) or [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/588347fca0b261956c5527a62e6ede044da877cd/docs/offline-skills.md#choose-one-guide). Check for an existing guide first. Both clients can use one copy in `.agents/skills/first-node-csv-worker/`. Installing it starts no worker.
 
-> Which report times out and must finish after the tab closes? Does it need live rows? Can both processes share a private, persistent disk? Propose one test with synthetic data. Run nothing.
+**Using Claude Code?** [First Node CSV Worker](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) uses First Worker 0.1.1 in a separate folder. Both guides use the name `first-node-csv-worker`. Choose one per project.
+
+> My November CSV takes 90 seconds and the request times out after 10. Can I close the tab and get the file later? Check whether I need live rows and whether the app and worker can share a private disk that survives a restart. Plan a test with synthetic data and a lost reply. Run nothing.
 
 **Python 3.11+ with SQLite.** Use uv and Git to [match a 125-cent payment](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md). Save `november` on private, persistent disk and close the terminal.
 
@@ -87,7 +89,7 @@ A new page checks the original ID after a simulated lost reply.
 
 </details>
 
-[Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools) or [preview the broader Node.js guide for your coding agent](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker). The preview and Claude Code Templates both use `first-node-csv-worker`. Choose one per project.
+[Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools).
 
 <details>
 <summary>Recover an existing request</summary>
@@ -98,7 +100,8 @@ Keep the original folder, queue and input. A fresh setup can have the same IDs. 
 - For your own TypeScript job, [read the original trial records](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/bring-a-job/TERMINAL.md#read-the-original-records) or [check a finished report](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#try-a-finished-report-as-a-primitive-job).
 - [Read the original FastAPI v1.5.0 receipt](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/3789c8b9b9c66c3bdfd0923bd7bbc9ff6f4e3f0d/README.md#read-the-sample-receipt) without starting a worker.
 - [Recover an MCP task](https://github.com/primitivesystemsdev/examples/tree/main/examples/mcp-tasks), [a tool approval](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/ai-sdk-worker/README.md#what-if-the-app-stops-after-approval), [a chat](https://github.com/primitivesystemsdev/examples/releases/tag/pydantic-chat-3120bf31) or [an Epic Stack restock request](https://github.com/primitivesystemsdev/epic-stack-with-primitive#check-recovery-without-installing-packages).
-- For a local CSV, use [the Agent Skill Exchange recovery guide](https://github.com/agentskillexchange/skills/blob/8a69d804cb278561c5909ecd5784e16d0e17712c/skills/recover-a-node-csv-export-after-a-lost-reply/SKILL.md).
+- **Monthly CSV from the Node guide.** In the original `first-export/`, run `node worker.mjs status november` with your ID. [Check the month and saved fields](https://github.com/primitivesystemsdev/examples/blob/c61a24f63b6d7fa58e99e22439ad52ece924ffad/skills/first-node-csv-worker/SKILL.md#check-the-monthly-csv) before pickup. Stop on an error or mismatch.
+- The [Agent Skill Exchange exercise](https://github.com/agentskillexchange/skills/blob/8a69d804cb278561c5909ecd5784e16d0e17712c/skills/recover-a-node-csv-export-after-a-lost-reply/SKILL.md) uses a TypeScript function and `first-job/requests.sqlite`. Keep the original input bytes.
 
 </details>
 
