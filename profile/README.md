@@ -12,9 +12,9 @@ A 90-second sales report won’t fit a 10-second request. Keep fast work inline.
 
 **Node.js with SQLite.** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
-**Codex or GitHub Copilot?** [Preview the Node guide](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker) or [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/588347fca0b261956c5527a62e6ede044da877cd/docs/offline-skills.md#choose-one-guide). Check for an existing guide first. Both clients can use one copy in `.agents/skills/first-node-csv-worker/`. Installing it starts no worker.
+**Preview the Node guide** for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Check for an existing copy first. Both can share `.agents/skills/first-node-csv-worker/`. To install offline, [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/588347fca0b261956c5527a62e6ede044da877cd/docs/offline-skills.md#choose-one-guide). Installing the guide starts no worker.
 
-**Using Claude Code?** [First Node CSV Worker](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) uses First Worker 0.1.1 in a separate folder. Both guides use the name `first-node-csv-worker`. Choose one per project.
+**Using Claude Code?** [Preview the Node guide](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or use the [Claude Code Templates walkthrough](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) for First Worker 0.1.1 in a separate folder. Both guides use the name `first-node-csv-worker`. Choose one per project.
 
 > My November CSV takes 90 seconds and the request times out after 10. Can I close the tab and get the file later? Check whether I need live rows and whether the app and worker can share a private disk that survives a restart. Plan a test with synthetic data and a lost reply. Run nothing.
 
