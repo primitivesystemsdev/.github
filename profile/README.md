@@ -12,9 +12,24 @@ Open [the browser simulation](https://primitivesystemsdev.github.io/examples/ret
 
 Keep fast work inline. If a queue already meets your deadline, keep it.
 
+**Can the app and worker share one machine’s private, persistent disk?** Try a November CSV with Node.js and SQLite. For a new export, start in an empty private folder outside your app. Use macOS or Linux with hard link support, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the CLI.
+
+```sh
+npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.78.0 -- primitive-first-worker --init
+```
+
+Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path private. Follow the printed step 1 to request November once. Close the terminal. Return to that parent folder and pick up at step 2. Expect `saved` and 100,000 rows in `first-export/november.csv`.
+
+**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
+
+**No shared disk?** If you can take a small, non-sensitive snapshot when the customer clicks, [try your TypeScript calculation locally before choosing Primitive](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/docs/first-worker.md#try-your-90-second-report-on-primitive). It must run without network or file access. Allow up to 256 KiB for the wrapped JSON input and 64 KiB for the inline answer. The 100,000-row CSV won’t fit inline. Uploads and paid runs need separate approval.
+
 **Should a 90-second report include orders added after the click?** [Try both totals](https://github.com/primitivesystemsdev/examples/blob/9881c96687dbbf6ce576a080f4397c97dfd64b3e/docs/nextjs.md#choose-where-to-start). A snapshot keeps the approved 1,250 cents. Reading live orders at pickup gives 1,550.
 
-**Need live orders in Next.js?** Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
+<details>
+<summary>Plan a PostgreSQL worker for live orders in Next.js</summary>
+
+Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
 
 ```sh
 npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.71.0 --plan-next-report
@@ -22,22 +37,14 @@ npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@
 
 The planner reads names only. It writes no project files, runs no app code and opens no database. With `src/app/reports/page.tsx`, expect `PLAN_API_REPORTS` and `src/app/api/reports/[[...path]]/route.ts`. Your page stays at `/reports`. Without a reports page, `PLAN_REPORTS` suggests `/reports` itself.
 
-Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account. A paid run of your own code on Primitive requires separate approval.
+Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
 
-**Try a hosted export.** With approval to use one shared trial slot, open [Try](https://primitivesystems.dev/try) and [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). After the crash and retry, check for one confirmed write. No signup required.
+</details>
+
+**Try a separate hosted export.** With approval to use one shared trial slot, open [Try](https://primitivesystems.dev/try) and [run the 200-row synthetic sample](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/docs/hosted-export.md#run-one-hosted-export-in-your-browser). Keep the tab open. Check for `one_confirmed` on your run ID after the retry. Your November CSV stays on your machine. No signup required.
 
 <details>
-<summary>Keep a 100,000-row CSV with Node.js and SQLite</summary>
-
-For a new export, start in an empty private folder outside your app on a persistent disk. Use macOS or Linux, Node 24.24+ on 24.x and npm 11. npm may download the CLI.
-
-```sh
-npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.68.0 -- primitive-first-worker --init
-```
-
-Setup creates `first-export/` without sending a request. From the same parent folder, follow the printed steps to request November, close the terminal and save `first-export/november.csv`.
-
-Already requested it? Skip setup. Run `node worker.mjs status november` inside the original `first-export/`. Stop on error or if the ID and month don’t match `november` and `2026-11`. If this starter shows `succeeded` and you may have saved the file, run `node save-csv.mjs --check november 2026-11 november.csv` there. Expect `verified`.
+<summary>Test the CSV starter or use a coding agent</summary>
 
 **Just testing the GitHub checkout?** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
