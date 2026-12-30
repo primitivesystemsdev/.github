@@ -2,15 +2,19 @@
 
 # Primitive
 
-Your customer asks for a CSV and closes the tab. The worker saves the file, then crashes before it can confirm the write. Will a retry save a second copy?
+A customer starts a CSV export and closes the tab. Save the request first so a worker can finish it and the customer can return for the file.
 
-**Already sent a request?** Keep the original folder and queue. [Check a Node.js function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) with its original ID, owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
+**Already submitted or unsure?** Don’t repeat setup or submit again. [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the original browser profile. For a [Node.js function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
 
-Open [the browser simulation](https://primitivesystemsdev.github.io/examples/retry/) and choose **Run both retries**. Keeping the request ID leaves one record. Changing it leaves two, even though the CSVs match. No install or signup. [Repeat the test with Node.js and SQLite](https://github.com/primitivesystemsdev/examples) and compare `records` in the JSON.
+- **[Add a worker to your app](#add-your-first-worker).** Try a 100,000-row November export on one machine or choose a setup for separate machines.
+- **[Try a hosted export](https://primitivesystems.dev/try).** No signup. With approval for one shared trial slot, leave **Synthetic rows** at 200 and choose **Run worker crash** once. Keep the tab open. [Check your run ID for `one_confirmed` and save both files](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#run-one-hosted-export-in-your-browser) before expiry.
+- **HTTP 429 or trial full?** Stop submitting. Choose [Use synthetic totals](https://primitivesystemsdev.github.io/examples/retry/#sample), then **Download local CSV** for the same 200 rows. This copy is generated on your device and can’t verify a hosted run.
 
 ## Add your first worker
 
 Keep fast work inline. If a queue already meets your deadline, keep it.
+
+**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
 
 **Can the app and worker share one machine’s private, persistent disk?** Try a November CSV with Node.js and SQLite. For a new export, start in an empty private folder outside your app. Use macOS or Linux with hard link support, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the CLI.
 
@@ -19,8 +23,6 @@ npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/firs
 ```
 
 Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path private. Follow the printed step 1 to request November once. Close the terminal. Return to that parent folder and pick up at step 2. Expect `saved` and 100,000 rows in `first-export/november.csv`.
-
-**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
 
 **No shared disk?** If you can take a small, non-sensitive snapshot when the customer clicks, [try your TypeScript calculation locally before choosing Primitive](https://github.com/primitivesystemsdev/examples/blob/0c74e6cad665ad3282c6379816f591fbaaf98f22/docs/first-worker.md#try-your-90-second-report-on-primitive). It must run without network or file access. Allow up to 256 KiB for the wrapped JSON input and 64 KiB for the inline answer. The 100,000-row CSV won’t fit inline. Uploads and paid runs need separate approval.
 
@@ -40,8 +42,6 @@ The planner reads names only. It writes no project files, runs no app code and o
 Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
 
 </details>
-
-**Try a separate hosted export.** With approval to use one shared trial slot, open [Try](https://primitivesystems.dev/try) and [run the 200-row synthetic sample](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/docs/hosted-export.md#run-one-hosted-export-in-your-browser). Keep the tab open. Check for `one_confirmed` on your run ID after the retry. Your November CSV stays on your machine. No signup required.
 
 <details>
 <summary>Test the CSV starter or use a coding agent</summary>
@@ -104,6 +104,8 @@ Already tried to save November? Keep `first-export/` intact. Reopen the preview 
 </details>
 
 ## See what a retry saves
+
+In the [100,000-row browser simulation](https://primitivesystemsdev.github.io/examples/retry/), choose **Run both retries**. Keeping the request ID leaves one record. Changing it leaves two, even though the CSVs match. No install or signup. [Repeat with Node.js and SQLite](https://github.com/primitivesystemsdev/examples) and compare `records` in the JSON.
 
 Save the request and owner before returning `202`. Simulate a lost reply and restart. Check the same ID. Only the owner should see a result.
 
