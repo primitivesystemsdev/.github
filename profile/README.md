@@ -48,7 +48,7 @@ Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip set
 
 **Just testing the GitHub checkout?** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
-**Preview the Node guide** for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Check for an existing copy first. Both can share `.agents/skills/first-node-csv-worker/`. To install offline, [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/588347fca0b261956c5527a62e6ede044da877cd/docs/offline-skills.md#choose-one-guide). Installing the guide starts no worker.
+**Preview the Node guide** for [Codex](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/codex) or [GitHub Copilot](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/github-copilot). Check for an existing copy first. Both can share `.agents/skills/first-node-csv-worker/`. To install offline, [copy the verified ZIP](https://github.com/primitivesystemsdev/examples/blob/938769038ea9746668af7d5336f31bd1954a99dd/docs/offline-skills.md#choose-one-guide). Installing the guide starts no worker.
 
 **Using Claude Code?** [Preview the Node guide](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or use the [Claude Code Templates walkthrough](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) for First Worker 0.1.1 in a separate folder. Both guides use the name `first-node-csv-worker`. Choose one per project.
 
@@ -177,6 +177,8 @@ Review the inactive templates. Run `node --test postgres-worker/server/route.tes
 
 <details>
 <summary>Try FastAPI, Django or Flask</summary>
+
+**CSV taking too long?** Preview the guide to [import invoices in Django with SQLite](https://primitivesystemsdev.github.io/examples/skills/#first-django-worker) or [resume a FastAPI export from PostgreSQL](https://primitivesystemsdev.github.io/examples/skills/#first-fastapi-worker). For offline use, [choose the matching 1.57.0 ZIP](https://github.com/primitivesystemsdev/examples/blob/938769038ea9746668af7d5336f31bd1954a99dd/docs/offline-skills.md#choose-one-guide). If you already submitted, check the original request ID instead of sending it again.
 
 [Restart a FastAPI app](https://primitivesystemsdev.github.io/examples/fastapi/#lost-202) or [compare BackgroundTasks with a saved request](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/19a2dcc2516bd5aa5dd9660cc4bb528f311860c2/README.md#what-happens-if-the-process-stops-after-fastapi-sends-202). In [the recovery demo](https://github.com/primitivesystemsdev/gh-fastapi-worker/blob/19a2dcc2516bd5aa5dd9660cc4bb528f311860c2/README.md#recover-one-report-after-a-lost-202), two customers pick the same ID and only the approved report runs.
 
