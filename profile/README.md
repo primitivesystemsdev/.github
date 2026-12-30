@@ -2,13 +2,19 @@
 
 # Primitive
 
-A 90-second sales report won’t fit a 10-second request. Keep fast work inline. If a queue already meets your deadline, keep it.
+Your customer asks for a CSV and closes the tab. The worker saves the file, then crashes before it can confirm the write. Will a retry save a second copy?
 
 **Already sent a request?** Keep the original folder and queue. [Check a Node.js function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) with its original ID, owner, input and job version. For the hosted sample, [check the original tab](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply). Don’t rerun setup or resubmit.
 
+Open [the browser simulation](https://primitivesystemsdev.github.io/examples/retry/) and choose **Run both retries**. Keeping the request ID leaves one record. Changing it leaves two, even though the CSVs match. No install or signup. [Repeat the test with Node.js and SQLite](https://github.com/primitivesystemsdev/examples) and compare `records` in the JSON.
+
 ## Add your first worker
 
-**Already have a Next.js page at `/reports`?** Check where to add a monthly report on live PostgreSQL orders. Run this in your Next.js 16 TypeScript package (for example, `apps/web`) with npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the tool.
+Keep fast work inline. If a queue already meets your deadline, keep it.
+
+**Should a 90-second report include orders added after the click?** [Try both totals](https://github.com/primitivesystemsdev/examples/blob/9881c96687dbbf6ce576a080f4397c97dfd64b3e/docs/nextjs.md#choose-where-to-start). A snapshot keeps the approved 1,250 cents. Reading live orders at pickup gives 1,550.
+
+**Need live orders in Next.js?** Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
 
 ```sh
 npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.71.0 --plan-next-report
@@ -18,17 +24,20 @@ The planner reads names only. It writes no project files, runs no app code and o
 
 Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account. A paid run of your own code on Primitive requires separate approval.
 
-**See a worker crash and recover.** Open [Try](https://primitivesystems.dev/try). With approval to use one shared trial slot, [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). The worker saves the CSV, then crashes. Check that the retry leaves one confirmed write. No install or signup.
+**Try a hosted export.** With approval to use one shared trial slot, open [Try](https://primitivesystems.dev/try) and [run a 200-row export](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/docs/hosted-export.md#run-one-hosted-export-in-your-browser). After the crash and retry, check for one confirmed write. No signup required.
 
-**Keep a CSV with Node.js and SQLite.** For a new export, start in an empty private folder outside your app on a persistent disk. Use macOS or Linux, Node 24.24+ on 24.x and npm 11. npm may download the CLI.
+<details>
+<summary>Keep a 100,000-row CSV with Node.js and SQLite</summary>
+
+For a new export, start in an empty private folder outside your app on a persistent disk. Use macOS or Linux, Node 24.24+ on 24.x and npm 11. npm may download the CLI.
 
 ```sh
 npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.68.0 -- primitive-first-worker --init
 ```
 
-Follow the printed steps to request a synthetic report, close the terminal and then save 100,000 rows to `first-export/november.csv`.
+Setup creates `first-export/` without sending a request. From the same parent folder, follow the printed steps to request November, close the terminal and save `first-export/november.csv`.
 
-Already requested it? Skip setup. Run `node worker.mjs status november` inside the original `first-export/`. Stop on error or if the ID and month don’t match `november` and `2026-11`.
+Already requested it? Skip setup. Run `node worker.mjs status november` inside the original `first-export/`. Stop on error or if the ID and month don’t match `november` and `2026-11`. If this starter shows `succeeded` and you may have saved the file, run `node save-csv.mjs --check november 2026-11 november.csv` there. Expect `verified`.
 
 **Just testing the GitHub checkout?** In the root of the [CSV starter](https://github.com/primitivesystemsdev/node-background-worker#start-here), run `node --test first-export/demo.test.mjs` with Node 24.24+ on 24.x. A new process finishes 100,000 rows while an older request stays pending. The test removes its queue. No npm install.
 
@@ -38,6 +47,11 @@ Already requested it? Skip setup. Run `node worker.mjs status november` inside t
 
 > My November CSV takes 90 seconds and the request times out after 10. Can I close the tab and get the file later? Check whether I need live rows and whether the app and worker can share a private disk that survives a restart. Plan a test with synthetic data and a lost reply. Run nothing.
 
+</details>
+
+<details>
+<summary>Run a Python worker on one machine</summary>
+
 **Python 3.11+ with SQLite.** Use uv and Git to [match a 125-cent payment](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md). Save `november` on private, persistent disk and close the terminal.
 
 In the original `late-reports/` folder, run `uv run python -m late_reports check november sample.json`. [Finish the report](https://github.com/primitivesystemsdev/sqlite-report-worker/blob/6d78b58daa409078eb16ed3fee4e5f51ae4bd0bb/README.md#check-the-request) only if it’s pending and no worker is running. Expect `"minimumInvoices": 2`.
@@ -46,7 +60,12 @@ In the original `late-reports/` folder, run `uv run python -m late_reports check
 
 Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original batch folder. [Check the saved revision](https://github.com/primitivesystemsdev/examples/blob/f11b8df7f038584145dcc21c6dcc898d51ce3b90/python/first_worker/BATCH.md#if-a-reply-is-lost-or-a-command-fails) instead of approving again.
 
-**TypeScript.** In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
+</details>
+
+<details>
+<summary>Try your own TypeScript function or a React export</summary>
+
+In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
 npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.69.1 --try-function './src/report.ts#buildReport' < sample.json
@@ -63,6 +82,8 @@ Look for `"mode":"review"`. No app code runs. The digest covers only the entry f
 **React with Vite?** [Try a CSV export](https://github.com/primitivesystemsdev/vite-react-csv-worker) with `node check.mjs` before installing anything. It discards the reply, reopens the request and verifies 100,000 rows in a temporary folder. [Add it to an existing app](https://github.com/primitivesystemsdev/examples/blob/4555d745f8ab9403411e9f73d7c814dbddc21e0a/examples/vite-export/README.md#start-fresh) with a Node API and worker on one persistent disk. A static Vite build serves only the frontend.
 
 Already tried to save November? Keep `first-export/` intact. Reopen the preview from the original parent folder and choose **Check November**. Don’t save again.
+
+</details>
 
 **[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access.
 
@@ -92,14 +113,14 @@ The worker crashes after saving a 100,000-row CSV. **Same ID, one record. New ID
 
 **Next.js.** Check the ZIP’s SHA-256 against its release. Extract outside your app. Keep `node_modules/`. Use Bash or Zsh on macOS or Linux.
 
-[Hosted snapshot ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba) · Run in `next-rehearsal/` with either Node version above.
+[Server Action rehearsal ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-d89b4eea) · Run in `next-rehearsal/` with either Node version above.
 
 ```sh
 unset NEXT_REPORT_TEST_SOCKET
 node examples/next-hosted-report/report.test.mjs --rehearse
 ```
 
-Two approvals send one request. The SDK uses simulated replies. A fresh Server Action reads `pending`, then `matched`.
+Expect nine passing tests. Two approval attempts send one request to a local stub. A fresh action checks `report-1` and sees `pending`, then `matched`. Compare the simulated hold of 1.8 US cents with the settled cost of 0.6 cents. Nothing is charged. The [earlier eight-test ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-rehearsal-da4f39ba) skips the cost check.
 
 [PostgreSQL ZIP](https://github.com/primitivesystemsdev/examples/releases/tag/next-offline-c1dea2ef) · Run in `next-offline/` on Node 24.24+ (24.x).
 
