@@ -2,13 +2,21 @@
 
 # Primitive
 
-A customer starts a CSV export and closes the tab. Save the request first so a worker can finish it and the customer can return for the file.
+A customer requests a CSV. Your first background worker saves it, then crashes before it can confirm the write. Will the retry save a second copy?
 
-**Already submitted or unsure?** Don’t repeat setup or submit again. [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the original browser profile. For a [Node.js function, invoice or forecast](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
+**Already submitted or unsure?** Don’t start again. [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
 
-- **[Add a worker to your app](#add-your-first-worker).** Try a 100,000-row November export on one machine or choose a setup for separate machines.
-- **[Try a hosted export](https://primitivesystems.dev/try).** No signup. With approval for one shared trial slot, leave **Synthetic rows** at 200 and choose **Run worker crash** once. Keep the tab open. [Check your run ID for `one_confirmed` and save both files](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#run-one-hosted-export-in-your-browser) before expiry.
-- **HTTP 429 or trial full?** Stop submitting. Choose [Use synthetic totals](https://primitivesystemsdev.github.io/examples/retry/#sample), then **Download local CSV** for the same 200 rows. This copy is generated on your device and can’t verify a hosted run.
+**Try 200 synthetic rows locally.** Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. To keep the CSV, [choose a new filename](https://github.com/primitivesystemsdev/examples/blob/b7ab684c8476e4e7248f1fab1baba33d34fce271/examples/first-worker-package/README.md#export-200-rows-offline) before starting.
+
+```sh
+npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.81.0 --local-sample
+```
+
+Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first attempt exits with code 42. The retry finishes with one saved copy. The command removes its temporary database. [Add a worker to your app](#add-your-first-worker).
+
+**Try the same export on Primitive.** No signup. If you want to use one shared trial slot, choose [the terminal](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#start-a-new-hosted-trial) or [the browser](https://primitivesystems.dev/try). In the browser, leave **Private trial / Remote** at 200 rows and choose **Run worker crash** once. Keep the tab open and [check your run ID and save both files](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#save-both-files). The browser fixture can show `one_confirmed` without a hosted run.
+
+**HTTP 429 or trial full?** Stop submitting. The local command or [browser sample](https://primitivesystemsdev.github.io/examples/retry/#sample) can give you the rows. Check the original receipt to confirm a hosted run.
 
 ## Add your first worker
 
