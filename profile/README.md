@@ -6,10 +6,10 @@ A customer requests a CSV. Your first background worker saves it, then crashes b
 
 **Already submitted or unsure?** Don’t start again. [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
 
-**Try 200 synthetic rows locally.** Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. To keep the CSV, [choose a new filename](https://github.com/primitivesystemsdev/examples/blob/b7ab684c8476e4e7248f1fab1baba33d34fce271/examples/first-worker-package/README.md#export-200-rows-offline) before starting.
+**Try 200 synthetic rows locally.** Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. To keep the CSV, [choose a new filename](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#export-200-rows-offline) before starting.
 
 ```sh
-npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.81.0 --local-sample
+npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.81.1 --local-sample
 ```
 
 Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first attempt exits with code 42. The retry finishes with one saved copy. The command removes its temporary database. [Add a worker to your app](#add-your-first-worker).
@@ -22,12 +22,12 @@ Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first attempt
 
 Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/94b13c8f17561d102fb1238ca8667f8fd8db85fc/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
+**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
 
 **Can the app and worker share one machine’s private, persistent disk?** Try a November CSV with Node.js and SQLite. For a new export, start in an empty private folder outside your app. Use macOS or Linux with hard link support, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the CLI.
 
 ```sh
-npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.78.0 -- primitive-first-worker --init
+npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.81.1 -- primitive-first-worker --init
 ```
 
 Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path private. Follow the printed step 1 to request November once. Close the terminal. Return to that parent folder and pick up at step 2. Expect `saved` and 100,000 rows in `first-export/november.csv`.
@@ -42,12 +42,12 @@ Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path 
 Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.71.0 --plan-next-report
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1 --plan-next-report
 ```
 
 The planner reads names only. It writes no project files, runs no app code and opens no database. With `src/app/reports/page.tsx`, expect `PLAN_API_REPORTS` and `src/app/api/reports/[[...path]]/route.ts`. Your page stays at `/reports`. Without a reports page, `PLAN_REPORTS` suggests `/reports` itself.
 
-Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
+Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
 
 </details>
 
@@ -83,14 +83,16 @@ Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original b
 In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.69.1 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
-**Is the function in a Next.js route folder?** Keep the quotes and use the [literal path](https://github.com/primitivesystemsdev/examples/blob/4b6175a9889d5f2763d133d74bfabd4d3c24fe33/examples/first-worker-package/README.md#nextjs-route-folders), for example `'./app/(dashboard)/reports/[id]/report.mts#buildReport'`. Put a sample ID in the JSON. The function needs to work outside Next.js.
+**Is the function in a Next.js route folder?** Keep the quotes and use the [literal path](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#nextjs-route-folders), for example `'./app/(dashboard)/reports/[id]/report.mts#buildReport'`. Put a sample ID in the JSON. The function needs to work outside Next.js.
 
-Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/4b6175a9889d5f2763d133d74bfabd4d3c24fe33/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
 
-**Two customers click at once.** If both reports take 90 seconds, one worker needs 180 seconds to finish the second. [Check a 100-second deadline with two timed trials](https://github.com/primitivesystemsdev/examples/blob/2a85953e83088ad21a8db16c72d52fe0e602933b/examples/first-worker-package/README.md#can-two-customers-run-this-report-at-once). The trials run one after the other. Only repeat a pure calculation you trust.
+**Does the report import a workspace package?** A rebuilt pricing file can turn a 2,500-cent preview into a 2,600-cent invoice while the report source stays the same. [Check the build before pickup](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-job.md#when-a-workspace-package-changes) and keep it available until the queue drains.
+
+**Two customers click at once.** If both reports take 90 seconds, one worker needs 180 seconds to finish the second. [Check a 100-second deadline with two timed trials](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#can-two-customers-run-this-report-at-once). The trials run one after the other. Only repeat a pure calculation you trust.
 
 [Try 200 sales batches](https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/0a6621a522b8d97851e7816aba9731b82c20a476/sales/README.md) without installing Next.js. Expect 97,059 cents.
 
@@ -100,14 +102,14 @@ Already tried to save November? Keep `first-export/` intact. Reopen the preview 
 
 </details>
 
-**[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/76b5d1f24ed4f32bfc712283b8158550d59bfb78/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access.
+**[No persistent disk in production?](https://primitivesystemsdev.github.io/examples/where/#stateless)** [Check a forecast against a standalone copy](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#forecast-stock-for-a-serverless-app) on your development machine before uploading anything. Primitive runs TypeScript on small, non-sensitive JSON snapshots without network access.
 
 <details>
 <summary>Where should the job run?</summary>
 
-- [Compare a saved answer locally](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) or [check a stock forecast with GitHub CLI](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#check-a-stock-forecast) before any upload or spend. Keep paid receipts in PostgreSQL.
-- **[One machine](https://primitivesystemsdev.github.io/examples/where/#report).** [Use SQLite](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-function-from-your-app) on private persistent disk. Close the terminal and check the same ID before pickup.
-- **[Live rows](https://primitivesystemsdev.github.io/examples/where/#orders).** Share one PostgreSQL primary. [Bring a query](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#bring-your-own-postgresql-query) or [try overdue bills in Docker](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). Stay well under five minutes. Try monthly orders in [Next.js](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/next-postgres/README.md#add-one-app-router-route), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#start-a-postgresql-worker).
+- [Compare a saved answer locally](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) or [check a stock forecast with GitHub CLI](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#check-a-stock-forecast) before any upload or spend. Keep paid receipts in PostgreSQL.
+- **[One machine](https://primitivesystemsdev.github.io/examples/where/#report).** [Use SQLite](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#run-a-function-from-your-app) on private persistent disk. Close the terminal and check the same ID before pickup.
+- **[Live rows](https://primitivesystemsdev.github.io/examples/where/#orders).** Share one PostgreSQL primary. [Bring a query](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#bring-your-own-postgresql-query) or [try overdue bills in Docker](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). Stay well under five minutes. Try monthly orders in [Next.js](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/next-postgres/README.md#add-one-app-router-route), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#start-a-postgresql-worker).
 
 </details>
 
@@ -120,10 +122,10 @@ Save the request and owner before returning `202`. Simulate a lost reply and res
 <details>
 <summary>Try a crash or a lost Next.js reply offline</summary>
 
-[Local crash demo](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project). Add `--json` for counts.
+[Local crash demo](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project). Add `--json` for counts.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.57.0
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1
 ```
 
 The worker crashes after saving a 100,000-row CSV. **Same ID, one record. New ID, two.** The demo deletes its queue.
