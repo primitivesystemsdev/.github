@@ -2,23 +2,29 @@
 
 # Primitive
 
-Try your first background worker with a [Node.js CSV export](#nodejs) or a [Python calculation](#python). Both run locally without a Primitive account.
+A CSV export takes 90 seconds. The request times out after 10. Can the customer close the tab and still get the file?
+
+[Try a background worker in Next.js](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/docs/nextjs.md#create-a-new-app-with-request-links). In the local demo, save the December export link. Wait for the receipt before closing the tab. Reopen the link in the same browser session, check `2026-12` and choose **Verify and download** when ready.
+
+What if they retry? Choose **Run both retries** in the [browser simulation](https://primitivesystemsdev.github.io/examples/retry/). Reusing the request ID leaves one record. Changing it leaves two.
+
+Try a [Node.js CSV export](#nodejs) or a [Python calculation](#python) locally without a Primitive account.
 
 **Already submitted or unsure?** Don’t start again. For the Python trial, [read your original result](#reopen-the-python-result). [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
 
 ## Node.js
 
-What happens if a worker saves 200 rows and crashes before confirming the write? Try it with synthetic data.
+Crash a worker after it saves 200 synthetic rows. Does the retry write the CSV twice?
 
 Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run this only if you approve the npm download.
 
 ```sh
-npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.89.0 --local-sample
+npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.90.1 --local-sample
 ```
 
 Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first worker exits with code 42 after saving the CSV. The retry skips the write. The command removes its temporary database.
 
-To [keep the CSV](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#export-200-rows-offline) on macOS or Linux, append `--save-csv local-200.csv` with permission to write a new file. Choose an unused filename on a filesystem with hard links. After exit code 0, the last line should be `200,2000`. [Add a worker to your app](#add-your-first-worker).
+To [keep the CSV](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/examples/first-worker-package/README.md#export-200-rows-offline) on macOS or Linux, append `--save-csv local-200.csv` with permission to write a new file. Choose an unused filename on a filesystem with hard links. After exit code 0, the last line should be `200,2000`. [Add a worker to your app](#add-your-first-worker).
 
 ## Python
 
@@ -72,12 +78,12 @@ No signup. If you want to use one shared trial slot, choose [the terminal](https
 
 Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
+**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
 
 **Can the app and worker share one machine’s private, persistent disk?** Try a November CSV with Node.js and SQLite. For a new export, start in an empty private folder outside your app. Use macOS or Linux with hard link support, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the CLI.
 
 ```sh
-npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.89.0 -- primitive-first-worker --init
+npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.90.1 -- primitive-first-worker --init
 ```
 
 Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path private. Follow the printed step 1 to request November once. Close the terminal. Return to that parent folder and pick up at step 2. Expect `saved` and 100,000 rows in `first-export/november.csv`.
@@ -92,12 +98,12 @@ Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path 
 Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0 --plan-next-report
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.90.1 --plan-next-report
 ```
 
 The planner reads names only. It writes no project files, runs no app code and opens no database. With `src/app/reports/page.tsx`, expect `PLAN_API_REPORTS` and `src/app/api/reports/[[...path]]/route.ts`. Your page stays at `/reports`. Without a reports page, `PLAN_REPORTS` suggests `/reports` itself.
 
-Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
+Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
 
 </details>
 
@@ -113,6 +119,8 @@ Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip set
 **Using Claude Code?** [Preview the Node guide](https://primitivesystemsdev.github.io/examples/skills/#first-node-csv-worker/claude-code) or use the [Claude Code Templates walkthrough](https://www.aitmpl.com/component/skills/development/first-node-csv-worker) for First Worker 0.1.1 in a separate folder. Both guides use the name `first-node-csv-worker`. Choose one per project.
 
 > My November CSV takes 90 seconds and the request times out after 10. Can I close the tab and get the file later? Check whether I need live rows and whether the app and worker can share a private disk that survives a restart. Plan a test with synthetic data and a lost reply. Run nothing.
+
+[Try Worker Planner in Copilot CLI, VS Code or Codex CLI](https://github.com/primitivesystemsdev/examples/blob/94035b3f1820b5bd00f31a117ddb940d25f98921/examples/planner-plugin/README.md). In the guide’s sample prompt, put the Python worker on a second machine with no shared disk. The recommendation changes from `local_worker` to `database_queue`.
 
 </details>
 
@@ -135,12 +143,12 @@ Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original b
 In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.90.1 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
 **Is the function in a Next.js route folder?** Keep the quotes and use the [literal path](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#nextjs-route-folders), for example `'./app/(dashboard)/reports/[id]/report.mts#buildReport'`. Put a sample ID in the JSON. The function needs to work outside Next.js.
 
-Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
 
 **Does the report import a workspace package?** A rebuilt pricing file can turn a 2,500-cent preview into a 2,600-cent invoice while the report source stays the same. [Check the build before pickup](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-job.md#when-a-workspace-package-changes) and keep it available until the queue drains.
 
@@ -177,7 +185,7 @@ Save the request and owner before returning `202`. Simulate a lost reply and res
 [Local crash demo](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project). Add `--json` for counts.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.90.1
 ```
 
 The worker crashes after saving a 100,000-row CSV. **Same ID, one record. New ID, two.** The demo deletes its queue.
