@@ -2,19 +2,19 @@
 
 # Primitive
 
-A CSV export takes 90 seconds. The request times out after 10. Can the customer close the tab and still get the file?
+Your report takes 90 seconds. The request times out after 10. Give the report to a background worker and let the customer close the tab.
 
-[Try a background worker in Next.js](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/docs/nextjs.md#create-a-new-app-with-request-links). In the local demo, save the December export link. Wait for the receipt before closing the tab. Reopen the link in the same browser session, check `2026-12` and choose **Verify and download** when ready.
+**Already started or lost the reply?** [Find your original request](#find-your-original-request) before setup. A fresh download has no saved jobs.
 
-What if they retry? Choose **Run both retries** in the [browser simulation](https://primitivesystemsdev.github.io/examples/retry/). Reusing the request ID leaves one record. Changing it leaves two.
+Try one locally without a Primitive account.
 
-Try a [Node.js CSV export](#nodejs) or a [Python calculation](#python) locally without a Primitive account.
-
-**Already submitted or unsure?** Don’t start again. For the Python trial, [read your original result](#reopen-the-python-result). [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
+- [Next.js CSV export](https://github.com/primitivesystemsdev/examples/blob/6bb6b5885d6001e511ac422dca4cf3951d2e5eee/docs/nextjs.md#create-a-new-app-with-request-links) · Save the December link. Once you have the receipt, close the tab. Reopen the link in the same browser session and choose **Verify and download** when ready.
+- [FastAPI hours report (ZIP)](https://github.com/primitivesystemsdev/fastapi-background-worker/blob/14d63f385423052aeb5037c7766bf3994724401a/README.md#reopen-a-report-without-a-checkout) · Simulate closing the page at HTTP 202. Run the worker and check that it rounds three time entries to seven 15-minute units.
+- [Streamlit invoice match (ZIP)](https://github.com/primitivesystemsdev/streamlit-worker-receipt/blob/5e7e2f7e2b08cc250019f38d256081cb397f61d8/README.md#use-it-in-your-app) · Follow `START.md` to save a report. Close the tab and return to see how many invoices match a payment of 125 cents.
 
 ## Node.js
 
-Crash a worker after it saves 200 synthetic rows. Does the retry write the CSV twice?
+Crash a worker after it saves 200 synthetic rows. Does the retry write the CSV twice? For a calculation you can reopen, [try Python](#python).
 
 Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run this only if you approve the npm download.
 
@@ -213,10 +213,19 @@ A new page checks the original ID after a simulated lost reply.
 
 [Find your framework](https://github.com/primitivesystemsdev/examples/blob/c7da0975d0c1cba9930a697e60c85416a9a27dcc/WORKER-EXAMPLES.md#frameworks-and-tools).
 
-<details>
-<summary>Recover an existing request</summary>
+## Find your original request
 
-Keep the original folder, queue and input. A fresh setup can have the same IDs. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). If a PostgreSQL deploy stopped halfway, [check the stopped worker](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/postgres-report/README.md#check-a-worker-after-an-interrupted-deploy) before restarting it.
+Keep the original folder, queue, owner, ID, input and job version. Skip setup and check before sending anything again.
+
+- **Next.js** · Reopen the saved link in the same browser session. Check `2026-12` before downloading. If you lost the link, check **Recent exports**.
+- **FastAPI hours** · In the original `fastapi-hours/`, [read the saved request](https://github.com/primitivesystemsdev/fastapi-background-worker/blob/14d63f385423052aeb5037c7766bf3994724401a/README.md#reopen-a-report-without-a-checkout) with `python3 -EB hours.py read`. Stop even if it says `pending`.
+- **Streamlit** · [Check the saved answer](https://github.com/primitivesystemsdev/streamlit-worker-receipt/blob/5e7e2f7e2b08cc250019f38d256081cb397f61d8/examples/save-report/README.md#check-an-existing-report) in the original folder. Skip **Save report**.
+- [Node.js app](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save) · [Python trial](#reopen-the-python-result) · [Hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or with the original CLI output.
+
+<details>
+<summary>Other requests and interrupted deployments</summary>
+
+A fresh setup can have the same IDs. [Recover a Next.js report](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/nextjs.md). If a PostgreSQL deploy stopped halfway, [check the stopped worker](https://github.com/primitivesystemsdev/examples/blob/56ffaeda9bc0e33572aca7dd6cb044dc7f556d0d/examples/postgres-report/README.md#check-a-worker-after-an-interrupted-deploy) before restarting it.
 
 - [Confirm an invoice POST](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/first-worker.md#recover-a-lost-http-reply), [recover an older CSV](https://github.com/primitivesystemsdev/examples/blob/a184462daf968d8c5d5f2649591c5abed664de59/docs/first-worker.md#save-a-csv-from-an-older-starter) or [check a saved forecast](https://github.com/primitivesystemsdev/examples/blob/ec9f7388ad5b97fbdb5bd1f9b4cb69041d7020ba/docs/worker-after-restart.md).
 - For your own TypeScript job, [check the saved trial against your approval](https://github.com/primitivesystemsdev/examples/blob/0c74e6cad665ad3282c6379816f591fbaaf98f22/examples/bring-a-job/TERMINAL.md#read-the-original-records) or [check a finished report](https://github.com/primitivesystemsdev/gh-first-worker/blob/cdd682e43a14cb068c5e7c52433508fc19ce5dd9/README.md#try-a-finished-report-as-a-primitive-job).
