@@ -167,6 +167,12 @@ Already tried to save November? Keep `first-export/` intact. Reopen the preview 
 <details>
 <summary>Where should the job run?</summary>
 
+**Using OpenDock in OpenCode V2?** [Check that First Worker is loaded](https://github.com/primitivesystemsdev/examples/blob/e3a64274c87a34a7e6dab7148f1033bff1b59981/docs/check-job-input.md#choose-a-worker-in-opencode). Try this with your own timings. Keep customer data out of the prompt.
+
+> My report reads live orders and takes 90 seconds. Requests time out after 10 seconds. The report must finish if I close the tab. Ask me for any missing facts, then call `primitive_choose_worker` once. Show the path and next check. Don’t read files, run commands or start a job.
+
+Expect `existing_queue` if your queue meets the deadline. Otherwise, expect `local_worker` if both processes can write to the same private, persistent disk on one machine, or `database_queue` if they can’t.
+
 - [Compare a saved answer locally](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#take-a-finished-calculation-to-a-serverless-app) or [check a stock forecast with GitHub CLI](https://github.com/primitivesystemsdev/gh-first-worker/blob/6269849f904953b29aa432a115b5796867ec4911/README.md#check-a-stock-forecast) before any upload or spend. Keep paid receipts in PostgreSQL.
 - **[One machine](https://primitivesystemsdev.github.io/examples/where/#report).** [Use SQLite](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#run-a-function-from-your-app) on private persistent disk. Close the terminal and check the same ID before pickup.
 - **[Live rows](https://primitivesystemsdev.github.io/examples/where/#orders).** Share one PostgreSQL primary. [Bring a query](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#bring-your-own-postgresql-query) or [try overdue bills in Docker](https://github.com/primitivesystemsdev/examples/releases/tag/overdue-bills-c057225c). Stay well under five minutes. Try monthly orders in [Next.js](https://github.com/primitivesystemsdev/examples/blob/90ed2565560fe498006668e585691fa108d04f45/examples/next-postgres/README.md#add-one-app-router-route), [TanStack Start](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#run-a-background-job-in-tanstack-start) or [Node.js](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#start-a-postgresql-worker).
@@ -252,7 +258,7 @@ In Next.js, `gh first-worker plan-next-report` does the same check as the npm co
 
 Review the inactive templates. Run `node --test postgres-worker/server/route.test.mjs` with simulated storage. Before copying, connect your session, owner, permission and origin checks. Never overwrite existing files.
 
-[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.2](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.2) before installing files. [Choose a worker in OpenCode](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/check-job-input.md#choose-a-worker-in-opencode).
+[Search the shadcn registry](https://github.com/primitivesystemsdev/examples/blob/5b6e0083eed59ceae1a80ebfab051212764c758c/docs/shadcn.md#search-github-without-changing-the-project) at [v1.5.2](https://github.com/primitivesystemsdev/examples/releases/tag/registry-v1.5.2) before installing files.
 
 </details>
 
