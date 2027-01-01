@@ -2,32 +2,82 @@
 
 # Primitive
 
-A customer requests a CSV. Your first background worker saves it, then crashes before it can confirm the write. Will the retry save a second copy?
+Try your first background worker with a [Node.js CSV export](#nodejs) or a [Python calculation](#python). Both run locally without a Primitive account.
 
-**Already submitted or unsure?** Don’t start again. [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
+**Already submitted or unsure?** Don’t start again. For the Python trial, [read your original result](#reopen-the-python-result). [Check the hosted trial](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#keep-the-csv-or-recover-a-lost-reply) in the same browser profile or use the original CLI output. For [an app request](https://github.com/primitivesystemsdev/examples/blob/main/docs/first-worker.md#did-my-request-save), keep the original folder, queue, owner, ID, input and job version.
 
-**Try 200 synthetic rows locally.** Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the package. To keep the CSV, [choose a new filename](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#export-200-rows-offline) before starting.
+## Node.js
+
+What happens if a worker saves 200 rows and crashes before confirming the write? Try it with synthetic data.
+
+Use an empty private folder, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run this only if you approve the npm download.
 
 ```sh
-npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.81.1 --local-sample
+npx --workspaces=false --ignore-scripts @primitivesystemsdev/first-worker@0.89.0 --local-sample
 ```
 
-Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first attempt exits with code 42. The retry finishes with one saved copy. The command removes its temporary database. [Add a worker to your app](#add-your-first-worker).
+Expect `"attempts":[42,0]`, `"writes":1` and `"hosted":false`. The first worker exits with code 42 after saving the CSV. The retry skips the write. The command removes its temporary database.
 
-**Try the same export on Primitive.** No signup. If you want to use one shared trial slot, choose [the terminal](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#start-a-new-hosted-trial) or [the browser](https://primitivesystems.dev/try). In the browser, leave **Private trial / Remote** at 200 rows and choose **Run worker crash** once. Keep the tab open and [check your run ID and save both files](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#save-both-files). The browser fixture can show `one_confirmed` without a hosted run.
+To [keep the CSV](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#export-200-rows-offline) on macOS or Linux, append `--save-csv local-200.csv` with permission to write a new file. Choose an unused filename on a filesystem with hard links. After exit code 0, the last line should be `200,2000`. [Add a worker to your app](#add-your-first-worker).
 
-**HTTP 429 or trial full?** Stop submitting. The local command or [browser sample](https://primitivesystemsdev.github.io/examples/retry/#sample) can give you the rows. Check the original receipt to confirm a hosted run.
+## Python
+
+The right document moves from second to first in two searches. Calculate the change in mean reciprocal rank and reopen the result after closing your terminal.
+
+**Already started?** Skip setup and [check the original result](#reopen-the-python-result).
+
+[Download `python-calculation-trial.zip`](https://primitivesystemsdev.github.io/examples/trials/e458b07f4e7c/python-calculation-trial.zip) to a new private folder outside your app and source control. On macOS or Linux, use `shasum` and a trusted CPython 3.11+ virtual environment with SQLite, FastAPI, Pydantic 2 and HTTPX already installed. In the download folder, verify and extract once. Stop on any error.
+
+```sh
+printf '%s  %s\n' 'e458b07f4e7c566346feae36a3af7cbdaecb4ab89567d66fd150190e8aaa477f' python-calculation-trial.zip |
+  shasum -a 256 -c - &&
+  mkdir -m 700 calculation-lab &&
+  python3 -ISB -m zipfile -e python-calculation-trial.zip calculation-lab &&
+  cd ./calculation-lab/python-calculation-trial
+```
+
+Review the source first. The tests and worker run with your permissions. If approved, run the eight offline setup tests.
+
+```sh
+python3 -EsB -m unittest -v report_jobs.test_jobs
+```
+
+Only if all eight pass and `rank-trial` doesn’t exist, run this once.
+
+```sh
+python3 -IB trial.py run score.py ranks.json rank-trial
+```
+
+Expect `"change": 0.5` and a saved receipt in `rank-trial/trial.json`.
+
+### Reopen the Python result
+
+In the original extracted folder beside `trial.py`, run only this check for the ranking example. It uses the standard library and never imports your function.
+
+```sh
+python3 -ISB trial.py check score.py ranks.json rank-trial
+```
+
+For another case, use its original module, JSON file and trial folder. If the check fails, keep the files and stop. Don’t repeat the run.
+
+**Have your own `calculate(batch)`?** Follow “Your own function” in the extracted README for a standalone, synchronous function. Use one synthetic case with a known answer.
+
+## Try the 200-row CSV on Primitive
+
+No signup. If you want to use one shared trial slot, choose [the terminal](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#start-a-new-hosted-trial) or [the browser](https://primitivesystems.dev/try). In the browser, leave **Private trial / Remote** at 200 rows and choose **Run worker crash** once. Keep the tab open and [check your run ID and save both files](https://github.com/primitivesystemsdev/examples/blob/main/docs/hosted-export.md#save-both-files). The browser fixture can show `one_confirmed` without a hosted run.
+
+**HTTP 429 or trial full?** Stop submitting. The [local CSV command](#nodejs) or [browser sample](https://primitivesystemsdev.github.io/examples/retry/#sample) can give you the rows. Check the original receipt to confirm a hosted run.
 
 ## Add your first worker
 
 Keep fast work inline. If a queue already meets your deadline, keep it.
 
-**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
+**Already requested November?** Skip setup. In the original `first-export/`, run `node worker.mjs status november`. Stop on error or if the ID and month don’t match `november` and `2026-11`. [Check the November request](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#check-the-november-request) before pickup. If you may have saved the CSV, run `node save-csv.mjs --check november 2026-11 november.csv` there after `succeeded`. Expect `verified`.
 
 **Can the app and worker share one machine’s private, persistent disk?** Try a November CSV with Node.js and SQLite. For a new export, start in an empty private folder outside your app. Use macOS or Linux with hard link support, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. npm may download the CLI.
 
 ```sh
-npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.81.1 -- primitive-first-worker --init
+npm exec --workspaces=false --ignore-scripts --package=@primitivesystemsdev/first-worker@0.89.0 -- primitive-first-worker --init
 ```
 
 Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path private. Follow the printed step 1 to request November once. Close the terminal. Return to that parent folder and pick up at step 2. Expect `saved` and 100,000 rows in `first-export/november.csv`.
@@ -42,12 +92,12 @@ Setup creates `first-export/` and starts no job. Run `pwd -P` and keep the path 
 Plan the PostgreSQL route in the Next.js 16 TypeScript package serving the signed-in page. A separate API package can pass the same check. Use npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x. Run only if you approve the download.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1 --plan-next-report
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0 --plan-next-report
 ```
 
 The planner reads names only. It writes no project files, runs no app code and opens no database. With `src/app/reports/page.tsx`, expect `PLAN_API_REPORTS` and `src/app/api/reports/[[...path]]/route.ts`. Your page stays at `/reports`. Without a reports page, `PLAN_REPORTS` suggests `/reports` itself.
 
-Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
+Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip setup. If it’s `missing`, review rewrites, middleware and existing callers before [fitting the templates and testing the handler offline](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#add-a-background-worker-to-nextjs). This local check needs no account.
 
 </details>
 
@@ -85,12 +135,12 @@ Lost a batch reply? Run `python3 -EBS -m first_worker receipt` in the original b
 In your app package, substitute your pure export and a small synthetic `sample.json`. Use Node 24.24+ (24.x) or 26.15.1+ (26.x) and npm 11. npm may download First Worker.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1 --try-function './src/report.ts#buildReport' < sample.json
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0 --try-function './src/report.ts#buildReport' < sample.json
 ```
 
 **Is the function in a Next.js route folder?** Keep the quotes and use the [literal path](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#nextjs-route-folders), for example `'./app/(dashboard)/reports/[id]/report.mts#buildReport'`. Put a sample ID in the JSON. The function needs to work outside Next.js.
 
-Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
+Look for `"mode":"review"`. No app code runs. The digest covers only the entry file. Read the function and its imports. [Time one call](https://github.com/primitivesystemsdev/examples/blob/c3ebc80e4c93be7e6f2f76932f3f6e69308982fb/examples/first-worker-package/README.md#try-your-function-before-choosing-a-queue) only if you trust the code with file and network access. The trial prints the answer and discards its queue.
 
 **Does the report import a workspace package?** A rebuilt pricing file can turn a 2,500-cent preview into a 2,600-cent invoice while the report source stays the same. [Check the build before pickup](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-job.md#when-a-workspace-package-changes) and keep it available until the queue drains.
 
@@ -127,7 +177,7 @@ Save the request and owner before returning `202`. Simulate a lost reply and res
 [Local crash demo](https://github.com/primitivesystemsdev/examples/blob/dcb5381e81655affd2b3ca6744919e1565a7f959/examples/first-worker-package/README.md#test-a-crash-without-creating-a-project). Add `--json` for counts.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.81.1
+npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.89.0
 ```
 
 The worker crashes after saving a 100,000-row CSV. **Same ID, one record. New ID, two.** The demo deletes its queue.
