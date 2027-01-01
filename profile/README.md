@@ -51,6 +51,8 @@ Stop on `REFUSED_*` or any error. If the worker is `found`, keep it and skip set
 
 </details>
 
+**Have a standalone Python function?** [Test your `calculate(batch)` through FastAPI](https://github.com/primitivesystemsdev/fastapi-background-worker/blob/c153384ed2938e04562bc271e4f766cdcf40352c/README.md#check-your-edited-worker) in a fresh copy of the starter with Python 3.11+ and uv. A separate worker picks up the request from a temporary SQLite queue. The sales example checks that the owner gets `{"total":33}` and another user gets `404`.
+
 <details>
 <summary>Test the CSV starter or use a coding agent</summary>
 
